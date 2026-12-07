@@ -4405,7 +4405,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
 })();
 
 </script>
-<!-- st-visitor-counter-v1: Fujinoeland visitor counter (Abacus) - count only, nothing displayed -->
+<!-- st-visitor-counter-v2: Fujinoeland visitor counter (Abacus) - counts on load, then shows today/total in a badge directly under the collection menu launcher -->
+<style id="st-visitor-badge-v1">
+/* Visitor counter badge: hangs directly under the collection menu (#v18Launcher). Purely additive; out of flow so the existing layout never shifts. */
+#v18Launcher #stVisitorBadge{position:absolute;top:calc(100% + 6px);right:0;width:max-content;max-width:92vw;background:#fffdf5;border:2px solid #e5b76c;border-radius:999px;padding:3px 12px;color:#66452d;font:700 12px/1.6 "Yu Gothic",Meiryo,sans-serif;box-shadow:0 3px 9px #122d4a52;white-space:nowrap;pointer-events:none}
+@media(orientation:portrait){#v18Launcher #stVisitorBadge{right:auto;left:50%;transform:translateX(-50%)}}
+@media(orientation:landscape) and (max-height:620px){#v18Launcher #stVisitorBadge{right:auto;left:0}}
+</style>
 <script>
 (function () {
   try {
@@ -4413,9 +4419,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
     new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
       .formatToParts(new Date())
       .forEach(function (p) { parts[p.type] = p.value; });
-    var base = 'https://abacus.jasoncameron.dev/hit/studiotomo-fujinoeland/';
-    fetch(base + 'total').catch(function () {});
-    fetch(base + 'day-' + parts.year + '-' + parts.month + '-' + parts.day).catch(function () {});
+    var base = 'https://abacus.jasoncameron.dev/';
+    var dayKey = 'day-' + parts.year + '-' + parts.month + '-' + parts.day;
+    function hit(key) { return fetch(base + 'hit/studiotomo-fujinoeland/' + key).catch(function () {}); }
+    function getVal(key) {
+      return fetch(base + 'get/studiotomo-fujinoeland/' + key)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { return (j && typeof j.value === 'number') ? j.value : null; })
+        .catch(function () { return null; });
+    }
+    /* Count first (same endpoints as v1); only after both hits settle, read the values back and show the badge. Any failure keeps the badge hidden. */
+    Promise.all([hit('total'), hit(dayKey)]).then(function () {
+      return Promise.all([getVal('total'), getVal(dayKey)]);
+    }).then(function (vals) {
+      if (vals[0] === null || vals[1] === null) return;
+      var launch = document.getElementById('v18Launcher');
+      if (!launch || document.getElementById('stVisitorBadge')) return;
+      var badge = document.createElement('div');
+      badge.id = 'stVisitorBadge';
+      badge.setAttribute('role', 'status');
+      badge.textContent = '今日の訪問者 ' + vals[1] + '人 ／ 通算 ' + vals[0] + '人';
+      var pop = launch.querySelector('.v18-popover');
+      if (pop) launch.insertBefore(badge, pop); else launch.appendChild(badge);
+    }).catch(function () { /* counter must never affect the page */ });
   } catch (e) { /* counter must never affect the page */ }
 })();
 </script>
