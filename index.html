@@ -2235,7 +2235,7 @@ input[type="submit"]:not(.gacha-knob):not(.story-swipe-tip):active,
 input[type="reset"]:not(.gacha-knob):not(.story-swipe-tip):active,
 a.btn:not(.gacha-knob):not(.story-swipe-tip):active,
 .btn:not(.gacha-knob):not(.story-swipe-tip):active{filter:brightness(1.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.4),0 2px 6px rgba(15,35,60,.18);}
-button,button[class][class],input[type="button"],input[type="submit"],input[type="reset"],a.btn,.btn:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:2px;}
+button:focus-visible,button[class][class]:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,a.btn:focus-visible,.btn:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:2px;}
 button:not(.gacha-knob):not(.story-swipe-tip):not(.gx-help-button):not(.modal-close):not(.close):not(.gx-help-close),
 button[class][class]:not(.gacha-knob):not(.story-swipe-tip):not(.gx-help-button):not(.modal-close):not(.close):not(.gx-help-close),
 input[type="button"]:not(.gacha-knob):not(.story-swipe-tip):not(.gx-help-button):not(.modal-close):not(.close):not(.gx-help-close),
@@ -4419,4 +4419,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
   } catch (e) { /* counter must never affect the page */ }
 })();
 </script>
+
+<style id="studiotomo-button-fix-v1">
+/* Button readability fix v4: restore original colored gradients that the unify glass layer overrode (white text became unreadable). Selectors redefined by other design layers are excluded. */
+.char-btn{background-image:linear-gradient(152deg,#fff9e2,#ffead2 65%,#f1be8d)!important;}
+.char-btn::before{background-image:radial-gradient(circle at 49% 27%,#ffffffdf,transparent 46%),linear-gradient(140deg,var(--tint),#ffffff88)!important;}
+#attractionOverlay.gx-fullscreen .gx-play{background-image:radial-gradient(ellipse at 57% 43%,#3178a2aa 0%,transparent 38%),radial-gradient(ellipse at 58% 95%,#4d73a5 0%,transparent 46%),linear-gradient(143deg,#09183b 2%,#123c6b 47%,#061530 100%)!important;}
+#attractionOverlay.gx-fullscreen .gx-item:before{background-image:linear-gradient(#00172d,#102e4a)!important;}
+#attractionOverlay.gx-fullscreen .gx-machine .gx-knob span{background-image:linear-gradient(180deg,#fff,#e5eaf1)!important;}
+#attractionOverlay.crew-fs-active .crew-book-controls button{background-image:linear-gradient(170deg,#fff4c8,#f7c579)!important;}
+#enterFujinoeLand{background-image:linear-gradient(180deg,#ff8bad,#e84983)!important;}
+#attractionOverlay.gx-fullscreen .gx-help-button{background-image:linear-gradient(130deg,#1f4779dd,#0c2d63e9)!important;}
+#attractionOverlay.gx-fullscreen .gx-help-button:hover{background-image:linear-gradient(130deg,#356ca0,#164a7b)!important;}
+#attractionOverlay.gx-fullscreen .gx-help-button:focus-visible{background-image:linear-gradient(130deg,#356ca0,#164a7b)!important;}
+#attractionOverlay.gx-fullscreen .gx-help-dialog{background-image:linear-gradient(160deg,#fffdf6,#fff5df 62%,#f9e9f6)!important;}
+.gx-help-ok{background-image:linear-gradient(180deg,#ee78a4,#d85180)!important;}
+#choose .char-btn{background-image:linear-gradient(160deg,#fff9e9b8,#ffe5c9ad)!important;}
+#choose .char-btn::before{background-image:linear-gradient(#fff8ec11,#f6d9a444)!important;}
+#park .fujinoe-dock{background-image:linear-gradient(170deg,#f9fcfff4 0%,#fff8f2f4 72%,#ffe8daf5 100%)!important;}
+#park .fujinoe-dock .destinations .dest{background-image:linear-gradient(175deg,#ffffff,#f8f5ff)!important;}
+#park .fujinoe-dock .destinations .dest:hover{background-image:linear-gradient(175deg,#fff9db,#ffedb7)!important;}
+#park .fujinoe-dock .destinations .dest:focus-visible{background-image:linear-gradient(175deg,#fff9db,#ffedb7)!important;}
+#park .fujinoe-dock .destinations .dest strong{background-image:linear-gradient(135deg,#f7a8bf,#e66c96)!important;}
+#park .fujinoe-dock .destinations .dest.visited strong{background-image:linear-gradient(145deg,#74ceb5,#2ca789)!important;}
+#attractionOverlay.gx-fullscreen .gx-series .series-tab.chosen{background-image:var(--fu-glass-top),linear-gradient(150deg,#fffaf1ce,#ffe3b8b0 50%,#d9ebffb9)!important;}
+#intro.intro{background-image:linear-gradient(180deg,#183b64,#0b274a)!important;}
+#stGuideV1 .stg-start{background-image:none!important;background-color:#e85a4e!important;}
+</style>
 </body></html>
