@@ -4405,4 +4405,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
 })();
 
 </script>
+<!-- st-visitor-counter-v1: Fujinoeland visitor counter (Abacus) - count only, nothing displayed -->
+<script>
+(function () {
+  try {
+    var parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date())
+      .forEach(function (p) { parts[p.type] = p.value; });
+    var base = 'https://abacus.jasoncameron.dev/hit/studiotomo-fujinoeland/';
+    fetch(base + 'total').catch(function () {});
+    fetch(base + 'day-' + parts.year + '-' + parts.month + '-' + parts.day).catch(function () {});
+  } catch (e) { /* counter must never affect the page */ }
+})();
+</script>
 </body></html>
