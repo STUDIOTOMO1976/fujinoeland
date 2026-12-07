@@ -3991,4 +3991,58 @@ const obs=new MutationObserver(()=>{
 window.addEventListener('pageshow',()=>{progress();checkPad()});
 window.FUJINOE_LAND_205={coinStatus:()=>({today:spots.filter(([id])=>currentCoinState().has(id)).length,medalsThisYear:medalProgress()}),closePreview,version:'20.6'};
 })();
-</script></body></html>
+</script>
+<!-- st-guide-v1: first-visit guidance layer (append-only; STUDIO TOMO brushup) -->
+<style id="st-guide-v1-style">
+#stGuideV1{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,24,40,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
+#stGuideV1[hidden]{display:none!important}
+#stGuideV1 *,#stGuideHelpV1{box-sizing:border-box}
+#stGuideV1 .stg-card{width:100%;max-width:520px;max-height:calc(100dvh - 32px);overflow-y:auto;background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25) 52%,rgba(255,255,255,.12) 78%),linear-gradient(0deg,rgba(255,255,255,.94),rgba(255,255,255,.94));border:1px solid rgba(255,255,255,.6);border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.55),0 18px 48px rgba(15,35,60,.35);backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35);padding:22px 20px 18px;color:#27261f;text-align:center}
+#stGuideV1 .stg-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 14px;border-radius:999px;background:rgba(244,111,99,.14);color:#c7432f;border:1px solid rgba(244,111,99,.35)}
+#stGuideV1 h2{font-size:clamp(20px,5.4vw,26px);line-height:1.35;margin:12px 0 6px;font-weight:900}
+#stGuideV1 .stg-lead{font-size:15px;line-height:1.7;margin:0 0 14px}
+#stGuideV1 .stg-steps{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+#stGuideV1 .stg-steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.65);border:1px solid rgba(39,38,31,.10);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65}
+#stGuideV1 .stg-num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#f46f63;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#stGuideV1 .stg-steps b{display:block;font-size:15.5px}
+#stGuideV1 .stg-start{width:100%;min-height:58px;font-size:18px;font-weight:900;border-radius:16px;border:1px solid rgba(255,255,255,.55);background-color:#f46f63;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stGuideV1 .stg-note{font-size:12.5px;line-height:1.6;color:#5c5a55;margin:12px 0 0}
+#stGuideHelpV1{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147482000;min-height:48px;padding:10px 18px;font-size:15px;font-weight:900;color:#27261f;border-radius:999px;border:1px solid rgba(255,255,255,.55);background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));background-color:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(15,35,60,.22);backdrop-filter:blur(8px) saturate(1.35);-webkit-backdrop-filter:blur(8px) saturate(1.35);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stGuideHelpV1:active{filter:brightness(1.07)}
+@media (max-width:480px){#stGuideV1{padding:10px}#stGuideV1 .stg-card{padding:18px 14px 14px}#stGuideV1 .stg-steps li{font-size:13.5px;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){#stGuideV1,#stGuideHelpV1{transition:none!important}}
+</style>
+<div id="stGuideV1" role="dialog" aria-modal="true" aria-labelledby="stGuideV1Title" hidden>
+  <div class="stg-card">
+    <span class="stg-badge">はじめての ひとへ</span>
+    <h2 id="stGuideV1Title">ふじのえランドへ ようこそ！</h2>
+    <p class="stg-lead">あそびかたは かんたん 3ステップ！</p>
+    <ol class="stg-steps">
+      <li><span class="stg-num">1</span><span><b>なかまを えらぼう</b>なかまを タップすると、絵本の せかいへ すすむよ。</span></li>
+      <li><span class="stg-num">2</span><span><b>ブースを タップして あそぼう</b>1〜12ばんの ブースでは、1にち 1まい コインが もらえるよ（13・14ばんは おやすみ）。</span></li>
+      <li><span class="stg-num">3</span><span><b>ガチャを まわそう</b>あつめた コイン 1まいで 1かい。キーホルダーを コレクションしよう！</span></li>
+    </ol>
+    <button type="button" class="stg-start" id="stGuideV1Close">わかった！ あそぶ</button>
+    <p class="stg-note">あとから みなおす ときは、右下の「？ あそびかた」ボタンを おしてね。</p>
+  </div>
+</div>
+<button type="button" id="stGuideHelpV1" aria-haspopup="dialog">？ あそびかた</button>
+<script id="st-guide-v1-script">
+(function(){try{
+var KEY='st_guide_seen_fujinoeland_v20_6_v1';
+var ov=document.getElementById('stGuideV1');
+var help=document.getElementById('stGuideHelpV1');
+var startBtn=document.getElementById('stGuideV1Close');
+if(!ov||!help||!startBtn)return;
+var seen=false;
+try{seen=!!localStorage.getItem(KEY);}catch(e){seen=false;}
+function open(){ov.hidden=false;try{startBtn.focus({preventScroll:true});}catch(e){}}
+function close(){ov.hidden=true;try{localStorage.setItem(KEY,'1');}catch(e){}try{help.focus({preventScroll:true});}catch(e){}}
+if(!seen){open();}
+startBtn.addEventListener('click',close);
+help.addEventListener('click',open);
+ov.addEventListener('click',function(e){if(e.target===ov){close();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){close();}});
+}catch(e){}})();
+</script>
+</body></html>
