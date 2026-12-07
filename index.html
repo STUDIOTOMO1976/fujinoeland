@@ -4045,4 +4045,364 @@ ov.addEventListener('click',function(e){if(e.target===ov){close();}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){close();}});
 }catch(e){}})();
 </script>
+
+
+<!-- STUDIO TOMO 共通メダル台帳ハブ（追加レイヤー） -->
+<script id="st-medal-hub-v1">
+/* ============================================================
+   STUDIO TOMO 共通メダル台帳「ハブ（使い道）レイヤー」
+   st_medal_hub.js  v1.0（ウォレット基盤を含む自己完結版）
+
+   ふじのえランド / STUDIO TOMO CHARACTER WORLD 共通。
+   </body> 直前に独立レイヤーとして注入して使う。既存コード無改変。
+
+   機能:
+     ① メダル残高フローティングバッジ（タップでパネル表示）
+     ② ふーぴょんクルー図鑑: クルー8体を「累計獲得メダル数」の
+        しきい値で順に解放。未解放は同じ画像をシルエット表示。
+        画像はページ内の既存キャラクター画像のみを使用（新規画像なし）。
+     ③ メダル交換のスマホ壁紙: 公式アート（ページ内既存画像）から
+        Canvas 1080×1920 で生成し PNG ダウンロード。
+        1点 = メダル5枚。再ダウンロードは無料（台帳に記録）。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- ウォレット基盤（st_medal_wallet.js と同一実装・自己完結） ---------- */
+  if (!(window.STMedal && window.STMedal.__walletV1)) {
+    (function () {
+      var KEY = 'st_medal_wallet_v1';
+      var HISTORY_MAX = 200;
+      function blank() {
+        return { v: 1, balance: 0, totalEarned: 0, totalSpent: 0, byGame: {}, redeemed: {}, history: [], createdAt: new Date().toISOString(), updatedAt: null };
+      }
+      function sanitize(d) {
+        var b = blank();
+        if (!d || typeof d !== 'object') return b;
+        if (typeof d.balance === 'number' && isFinite(d.balance) && d.balance >= 0) b.balance = Math.floor(d.balance);
+        if (typeof d.totalEarned === 'number' && isFinite(d.totalEarned) && d.totalEarned >= 0) b.totalEarned = Math.floor(d.totalEarned);
+        if (typeof d.totalSpent === 'number' && isFinite(d.totalSpent) && d.totalSpent >= 0) b.totalSpent = Math.floor(d.totalSpent);
+        if (d.byGame && typeof d.byGame === 'object') Object.keys(d.byGame).forEach(function (k) { var v = d.byGame[k]; if (typeof v === 'number' && isFinite(v) && v >= 0) b.byGame[k] = Math.floor(v); });
+        if (d.redeemed && typeof d.redeemed === 'object') b.redeemed = d.redeemed;
+        if (Array.isArray(d.history)) b.history = d.history.slice(-HISTORY_MAX);
+        if (typeof d.createdAt === 'string') b.createdAt = d.createdAt;
+        if (b.totalEarned < b.balance + b.totalSpent) b.totalEarned = b.balance + b.totalSpent;
+        return b;
+      }
+      function load() {
+        try {
+          var raw = window.localStorage.getItem(KEY);
+          if (!raw) return blank();
+          return sanitize(JSON.parse(raw));
+        } catch (e) { return blank(); }
+      }
+      function save(d) {
+        d.updatedAt = new Date().toISOString();
+        try { window.localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent('st-medal-changed', { detail: { balance: d.balance, totalEarned: d.totalEarned } })); } catch (e) {}
+        return d;
+      }
+      function pushHistory(d, entry) {
+        entry.t = new Date().toISOString();
+        d.history.push(entry);
+        if (d.history.length > HISTORY_MAX) d.history = d.history.slice(-HISTORY_MAX);
+      }
+      window.STMedal = {
+        __walletV1: true, KEY: KEY,
+        award: function (gameId, n, reason) {
+          n = Math.floor(Number(n));
+          if (!isFinite(n) || n <= 0) return window.STMedal.balance();
+          var d = load();
+          d.balance += n; d.totalEarned += n;
+          var g = String(gameId || 'unknown');
+          d.byGame[g] = (d.byGame[g] || 0) + n;
+          pushHistory(d, { type: 'award', gameId: g, n: n, reason: String(reason || '') });
+          save(d);
+          return d.balance;
+        },
+        balance: function () { return load().balance; },
+        totalEarned: function () { return load().totalEarned; },
+        spend: function (n, itemId) {
+          n = Math.floor(Number(n)); itemId = String(itemId || '');
+          if (!isFinite(n) || n <= 0 || !itemId) return false;
+          var d = load();
+          if (d.redeemed[itemId]) return true;
+          if (d.balance < n) return false;
+          d.balance -= n; d.totalSpent += n;
+          d.redeemed[itemId] = { at: new Date().toISOString(), cost: n };
+          pushHistory(d, { type: 'spend', itemId: itemId, n: n });
+          save(d);
+          return true;
+        },
+        hasRedeemed: function (itemId) { return !!load().redeemed[String(itemId || '')]; },
+        data: function () { return load(); },
+        reset: function () { try { window.localStorage.removeItem(KEY); } catch (e) {} save(blank()); }
+      };
+    })();
+  }
+
+  if (window.STMedalHub) return;
+  var M = window.STMedal;
+
+  /* ---------- クルー定義（解放しきい値 = 累計獲得メダル数） ---------- */
+  var CREW = [
+    { key: 'fu',      name: 'ふーぴょん',   need: 0,  cw: 'fu',          alt: /ふーぴょん/ },
+    { key: 'syrup',   name: 'しろっぷ',     need: 3,  cw: 'syrup',       alt: /しろっぷ/ },
+    { key: 'fox',     name: 'キツネ',       need: 6,  cw: 'fox',         alt: /キツネ/ },
+    { key: 'piyo',    name: 'ぴよっちゅ',   need: 10, cw: 'piyo',        alt: /ぴよちゅう|ぴよっちゅ/ },
+    { key: 'panda',   name: 'パンダ',       need: 15, cw: 'panda',       alt: /パンダ/ },
+    { key: 'cat',     name: 'ネコ',         need: 21, cw: 'new_cat',     alt: /ネコ/ },
+    { key: 'squirrel', name: 'リス',        need: 28, cw: 'new_squirrel', alt: /リス/ },
+    { key: 'deer',    name: 'シカ',         need: 36, cw: 'new_deer',    alt: /シカ|しか/ }
+  ];
+  var WALLPAPER_COST = 5;
+  var WALLPAPERS = [
+    { id: 'wp_fu',    title: '壁紙「ふーぴょん」',   crew: 'fu',    label: 'FU-PYON' },
+    { id: 'wp_syrup', title: '壁紙「しろっぷ」',     crew: 'syrup', label: 'SYRUP' },
+    { id: 'wp_crew',  title: '壁紙「クルー集合」',   crew: 'group', label: 'FU-PYON CREW' }
+  ];
+
+  /* ---------- ページ内既存画像の解決（新規画像は使わない） ---------- */
+  function sharedCrew() {
+    var el = document.getElementById('shared-crew'); // CHARACTER WORLD
+    if (el) { try { return JSON.parse(el.textContent); } catch (e) {} }
+    if (window.__FC_EXTRA && typeof window.__FC_EXTRA === 'object') return window.__FC_EXTRA;
+    return null;
+  }
+  function domImgByAlt(re) {
+    var imgs = document.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var alt = imgs[i].getAttribute('alt') || '';
+      var src = imgs[i].currentSrc || imgs[i].src || '';
+      if (re.test(alt) && src && src.indexOf('R0lGODlhAQABA') < 0 && src.length > 200) return src; // 1pxダミーを除外
+    }
+    return null;
+  }
+  function byIdSrc(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    var src = el.currentSrc || el.src || '';
+    return (src && src.length > 200 && src.indexOf('R0lGODlhAQABA') < 0) ? src : null;
+  }
+  /* ページ自身のHTML内にJSON形式で埋め込まれた {name, img} データからの解決
+     （ランドのガチャ景品・クルーデータ等、DOM未描画の画像用フォールバック） */
+  var _pageImgMap = null, _pageImgPromise = null;
+  function pageImgMap() {
+    if (_pageImgMap) return Promise.resolve(_pageImgMap);
+    if (_pageImgPromise) return _pageImgPromise;
+    _pageImgPromise = fetch(window.location.href, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var map = {};
+      var m;
+      var re = /"name"\s*:\s*"([^"]{1,40})"\s*,\s*"img"\s*:\s*"(data:image\/[^"]+)"/g;
+      while ((m = re.exec(t))) { if (!map[m[1]]) map[m[1]] = m[2]; }
+      var re2 = /"img"\s*:\s*"(data:image\/[^"]+)"\s*,\s*"name"\s*:\s*"([^"]{1,40})"/g;
+      while ((m = re2.exec(t))) { if (!map[m[2]]) map[m[2]] = m[1]; }
+      _pageImgMap = map;
+      return map;
+    }).catch(function () { _pageImgMap = {}; return _pageImgMap; });
+    return _pageImgPromise;
+  }
+  function mapSrcFor(crew) {
+    if (!_pageImgMap) return null;
+    for (var k in _pageImgMap) { if (crew.alt.test(k)) return _pageImgMap[k]; }
+    return null;
+  }
+  function resolveCrewSrc(crew) {
+    var sc = sharedCrew();
+    if (sc && sc[crew.cw]) return sc[crew.cw];
+    var s = domImgByAlt(crew.alt);
+    if (s) return s;
+    s = mapSrcFor(crew);
+    if (s) return s;
+    if (crew.key === 'fu') return byIdSrc('firstFupyon') || byIdSrc('crewCoverImage');
+    return null;
+  }
+  function resolveGroupSrc() {
+    var sc = sharedCrew();
+    if (sc && sc.hero) return sc.hero;
+    return byIdSrc('crewCoverImage') || byIdSrc('bookImage') || resolveCrewSrc(CREW[0]);
+  }
+
+  /* ---------- スタイル ---------- */
+  var CSS = [
+    '#stMedalBadge{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481000;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffcf3f,#ff9d2e);color:#5a3400;border:2px solid #fff3c4;border-radius:999px;padding:9px 16px;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;font-size:16px;font-weight:900;box-shadow:0 8px 22px rgba(60,35,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '#stMedalBadge:active{transform:scale(.96)}',
+    '#stMedalPanel{position:fixed;inset:0;z-index:2147481100;display:none;align-items:flex-end;justify-content:center;background:rgba(20,16,8,.55);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif}',
+    '#stMedalPanel.open{display:flex}',
+    '#stMedalSheet{background:linear-gradient(170deg,#fffdf4,#fff3d6);color:#4a3200;width:min(560px,100%);max-height:88svh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.3)}',
+    '#stMedalSheet h2{margin:2px 0 4px;font-size:20px}',
+    '#stMedalSheet .sub{font-size:12px;color:#8a6a20;margin:0 0 12px;line-height:1.6}',
+    '.stm-bal{display:flex;gap:10px;margin:0 0 14px}',
+    '.stm-bal div{flex:1;background:#fff;border:2px solid #ffd66c;border-radius:14px;padding:8px 10px;text-align:center}',
+    '.stm-bal b{display:block;font-size:22px;color:#c47b00}',
+    '.stm-bal span{font-size:11px;color:#8a6a20;font-weight:700}',
+    '.stm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 6px}',
+    '.stm-cell{background:#fff;border:2px solid #f0d48a;border-radius:14px;padding:8px 4px 6px;text-align:center}',
+    '.stm-cell .ph{height:74px;display:flex;align-items:center;justify-content:center}',
+    '.stm-cell img{max-width:100%;max-height:74px;width:auto;height:auto;object-fit:contain}',
+    '.stm-cell.locked img{filter:brightness(0);opacity:.5}',
+    '.stm-cell .nm{font-size:12px;font-weight:900;margin-top:4px}',
+    '.stm-cell .nd{font-size:10px;color:#a37f1e;font-weight:700}',
+    '.stm-cell.locked .nm{color:#999}',
+    '.stm-wp{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #f0d48a;border-radius:14px;padding:10px;margin-top:10px}',
+    '.stm-wp .ph{width:52px;height:74px;flex:none;display:flex;align-items:center;justify-content:center;background:#fdf6dd;border-radius:8px;overflow:hidden}',
+    '.stm-wp img{max-width:100%;max-height:74px;object-fit:contain}',
+    '.stm-wp .ti{flex:1;font-size:13px;font-weight:900;line-height:1.5}',
+    '.stm-wp .ti small{display:block;font-size:11px;color:#a37f1e;font-weight:700}',
+    '.stm-btn{flex:none;background:linear-gradient(135deg,#ffcf3f,#ff9d2e);color:#5a3400;border:0;border-radius:999px;padding:10px 14px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit}',
+    '.stm-btn:disabled{background:#e5ddc8;color:#9a8c66;cursor:default}',
+    '.stm-btn.free{background:#7bc47f;color:#103d12}',
+    '#stMedalClose{float:right;background:#fff;border:2px solid #f0d48a;border-radius:999px;width:36px;height:36px;font-size:16px;font-weight:900;cursor:pointer;color:#8a6a20}',
+    '.stm-note{font-size:11px;color:#a37f1e;line-height:1.7;margin-top:12px}',
+    '@media(max-width:420px){.stm-grid{grid-template-columns:repeat(4,1fr);gap:7px}.stm-cell .ph{height:58px}.stm-cell img{max-height:58px}}'
+  ].join('\n');
+
+  /* ---------- DOM構築 ---------- */
+  var badge, panel, sheet;
+  function build() {
+    if (document.getElementById('stMedalBadge')) return;
+    var style = document.createElement('style');
+    style.id = 'st-medal-hub-style';
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    badge = document.createElement('button');
+    badge.id = 'stMedalBadge';
+    badge.type = 'button';
+    badge.setAttribute('aria-label', '共通メダル台帳を開く');
+    badge.addEventListener('click', openPanel);
+    document.body.appendChild(badge);
+
+    panel = document.createElement('div');
+    panel.id = 'stMedalPanel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', '共通メダル台帳');
+    panel.innerHTML = '<div id="stMedalSheet"></div>';
+    sheet = panel.firstChild;
+    panel.addEventListener('click', function (e) { if (e.target === panel) closePanel(); });
+    document.body.appendChild(panel);
+    refreshBadge();
+  }
+
+  function refreshBadge() {
+    if (badge) badge.textContent = '🏅 × ' + M.balance();
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function renderPanel() {
+    var total = M.totalEarned();
+    var bal = M.balance();
+    var html = '';
+    html += '<button id="stMedalClose" type="button" aria-label="閉じる">✕</button>';
+    html += '<h2>🏅 共通メダル台帳</h2>';
+    html += '<p class="sub">STUDIO TOMOのゲームをクリアすると共通メダルがたまるよ。ためたメダルでクルー図鑑の解放や壁紙の交換ができるよ。</p>';
+    html += '<div class="stm-bal"><div><b>' + bal + '</b><span>メダル残高</span></div><div><b>' + total + '</b><span>累計獲得（図鑑判定）</span></div></div>';
+
+    html += '<h2 style="font-size:16px">ふーぴょんクルー図鑑</h2>';
+    html += '<div class="stm-grid">';
+    CREW.forEach(function (c) {
+      var unlocked = total >= c.need;
+      var src = resolveCrewSrc(c);
+      html += '<div class="stm-cell' + (unlocked ? '' : ' locked') + '">';
+      html += '<div class="ph">' + (src ? '<img src="' + src + '" alt="' + (unlocked ? esc(c.name) : '未解放のクルー（シルエット）') + '" draggable="false">' : '<span style="font-size:26px">？</span>') + '</div>';
+      html += '<div class="nm">' + (unlocked ? esc(c.name) : '？？？') + '</div>';
+      html += '<div class="nd">' + (unlocked ? '解放ずみ' : '累計' + c.need + '枚で解放') + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    html += '<h2 style="font-size:16px;margin-top:14px">メダル交換：スマホ壁紙（1点 ' + WALLPAPER_COST + '枚）</h2>';
+    WALLPAPERS.forEach(function (w) {
+      var src = w.crew === 'group' ? resolveGroupSrc() : resolveCrewSrc(CREW.filter(function (c) { return c.key === w.crew; })[0]);
+      var owned = M.hasRedeemed(w.id);
+      var can = owned || bal >= WALLPAPER_COST;
+      html += '<div class="stm-wp"><div class="ph">' + (src ? '<img src="' + src + '" alt="" draggable="false">' : '') + '</div>';
+      html += '<div class="ti">' + esc(w.title) + '<small>' + (owned ? '交換ずみ（再ダウンロード無料）' : '1080×1920 PNG / © STUDIO TOMO 入り') + '</small></div>';
+      html += '<button class="stm-btn' + (owned ? ' free' : '') + '" type="button" data-stm-wp="' + w.id + '"' + (can ? '' : ' disabled') + '>' + (owned ? '再ダウンロード' : (can ? WALLPAPER_COST + '枚で交換' : 'あと' + (WALLPAPER_COST - bal) + '枚')) + '</button></div>';
+    });
+    html += '<p class="stm-note">※ メダルはこの端末のブラウザに保存されます（localStorage）。別の端末・ブラウザでは引き継がれません。壁紙はこのページに掲載されている公式アートから生成しています。</p>';
+    sheet.innerHTML = html;
+    document.getElementById('stMedalClose').addEventListener('click', closePanel);
+    Array.prototype.forEach.call(sheet.querySelectorAll('[data-stm-wp]'), function (btn) {
+      btn.addEventListener('click', function () { redeemWallpaper(btn.getAttribute('data-stm-wp')); });
+    });
+  }
+
+  function openPanel() {
+    build(); renderPanel(); panel.classList.add('open');
+    pageImgMap().then(function () { if (panel && panel.classList.contains('open')) renderPanel(); });
+  }
+  function closePanel() { if (panel) panel.classList.remove('open'); }
+
+  /* ---------- 壁紙生成（Canvas 1080×1920） ---------- */
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+  function redeemWallpaper(itemId) {
+    var w = null;
+    WALLPAPERS.forEach(function (x) { if (x.id === itemId) w = x; });
+    if (!w) return;
+    var src = w.crew === 'group' ? resolveGroupSrc() : resolveCrewSrc(CREW.filter(function (c) { return c.key === w.crew; })[0]);
+    if (!src) { alert('壁紙用のアートが見つかりませんでした。'); return; }
+    if (!M.hasRedeemed(itemId)) {
+      if (!M.spend(WALLPAPER_COST, itemId)) { alert('メダルが足りません。'); renderPanel(); return; }
+    }
+    refreshBadge();
+    loadImage(src).then(function (img) {
+      var W = 1080, H = 1920;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#122c4a'); g.addColorStop(0.55, '#2a5a8a'); g.addColorStop(1, '#ffe9a8');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // アートは縦横比を変えず、中央エリアに収まるよう等倍フィット
+      var areaW = W * 0.88, areaH = H * 0.58, areaY = H * 0.20;
+      var scale = Math.min(areaW / img.naturalWidth, areaH / img.naturalHeight);
+      var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      ctx.drawImage(img, (W - dw) / 2, areaY + (areaH - dh) / 2, dw, dh);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 92px "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif';
+      ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+      ctx.fillText('FU-PYON CREW', W / 2, 190);
+      ctx.font = '900 54px "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif';
+      ctx.fillText(w.label, W / 2, 285);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.fillStyle = '#5a3400';
+      ctx.font = '700 40px "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif';
+      ctx.fillText('© STUDIO TOMO', W / 2, H - 90);
+      return new Promise(function (resolve) { cv.toBlob(resolve, 'image/png'); });
+    }).then(function (blob) {
+      if (!blob) throw new Error('blob failed');
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'studiotomo_wallpaper_' + itemId + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      renderPanel(); // 残高・交換ずみ表示を更新
+    }).catch(function () {
+      alert('壁紙の生成に失敗しました。');
+    });
+  }
+
+  window.STMedalHub = { open: openPanel, close: closePanel, refresh: refreshBadge, version: '1.0' };
+  window.addEventListener('st-medal-changed', refreshBadge);
+
+  function init() { build(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
 </body></html>
