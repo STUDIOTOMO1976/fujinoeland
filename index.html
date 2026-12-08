@@ -4335,6 +4335,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
     pageImgMap().then(function () { if (panel && panel.classList.contains('open')) renderPanel(); });
   }
   function closePanel() { if (panel) panel.classList.remove('open'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && panel.classList.contains('open')) closePanel(); });
 
   /* ---------- 壁紙生成（Canvas 1080×1920） ---------- */
   function loadImage(src) {
