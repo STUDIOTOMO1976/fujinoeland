@@ -133,7 +133,7 @@ body:has(#board[open]){overflow:hidden}
  .sheet footer a{color:#111}
 }
 </style>
-</head>
+<script src="./land-stats.js"></script></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
@@ -161,7 +161,7 @@ body:has(#board[open]){overflow:hidden}
 </div></div>
 <div class="wrap">
 <noscript><p>授業案の一覧と投影にはJavaScriptを使用します。教材は次のリンクからも開けます。</p>
-<p><a href="https://studiotomo1976.github.io/FQ/">給食クイズ</a>　<a href="https://studiotomo1976.github.io/FKH/">給食室のひみつ</a>　<a href="https://studiotomo1976.github.io/FMA/">学校給食レシピ</a>　<a href="https://studiotomo1976.github.io/FM/">給食ミュージアム</a>　<a href="https://www.fujinoe.com/works/syokuiku.html">藤江の食育活動</a>　<a href="https://www.fujinoe.com/works.html">給食室の一日</a></p></noscript>
+<p><a href="https://studiotomo1976.github.io/FQ/">給食クイズ</a>　<a href="https://studiotomo1976.github.io/FKH/">給食室のひみつ</a>　<a href="https://studiotomo1976.github.io/fujinoeland/recipes.html">学校給食レシピ</a>　<a href="https://studiotomo1976.github.io/FM/">給食ミュージアム</a>　<a href="https://www.fujinoe.com/works/syokuiku.html">藤江の食育活動</a>　<a href="https://www.fujinoe.com/works.html">給食室の一日</a></p></noscript>
 <section aria-label="食育教材を選ぶ" id="choose" hidden>
 <div class="selectors">
 <label>対象学年<select id="grade"><option value="0">全学年</option><option value="1">小学1・2年</option><option value="3">小学3・4年</option><option value="5">小学5・6年</option></select></label>
@@ -179,7 +179,7 @@ body:has(#board[open]){overflow:hidden}
 <p><strong>教室で使うとき</strong>　先生の端末を教室の画面につなぎ、「教室に映す」を選びます。左右の矢印キーでもページをめくれます。子どもの名前やアカウントの入力は不要です。</p>
 <p><strong>関連教材を使うとき</strong>　矢印付きのリンクは別タブで開きます。授業前に、学校の回線で表示と音量をご確認ください。つながりにくいときは、印刷した授業案の問いかけで進められます。</p>
 <p><strong>印刷するとき</strong>　絞り込んだ授業案をまとめて印刷できます。1件だけなら「授業案を見る」から選べます。用紙はA4縦がおすすめです。</p>
-</section>
+<p>教材の改善のため、再訪や授業案の利用状況をブラウザ単位で集計します。氏名や検索語は送信しません。</p></section>
 </div>
 </main>
 <footer class="wrap bottom"><a class="back" href="./index.html#park"><svg aria-hidden="true"><use href="#back"/></svg>ふじのえランドに戻る</a><small>株式会社藤江　© FUJINOE / STUDIOTOMO</small></footer>
@@ -200,10 +200,10 @@ slides:['うつわの くだものを ひとつ えらんでね。 なまえを 
 steps:[[1,'絵をよく見て、器に入っている果物を一つ心の中で選びます。'],[3,'先生が例を読み、答えのいちごを指さします。次は隣の人と出題役と答える役を交代します。'],[1,'答えの手がかりになった言葉を出し合います。']],
 tip:'余裕があれば、給食クイズの「こども」コースで一問だけ読み上げ、選んだ理由を聞きます。'},
 {key:'ingredients',grade:3,art:4,alt:'チーズや輪切りの緑の野菜がのったピザトーストを持つふーぴょん',topic:'料理と材料',parts:['絵から', '材料を', '当てよう'],look:'「見たこと」「予想」「材料表で確かめたこと」を区別している。',aim:'絵から予想した材料と、材料表で確かめたことを分けて説明します。',
-link:'学校給食レシピ',url:'https://studiotomo1976.github.io/FMA/',prep:'「レシピを見る」から料理を一品選びます。絵と材料表を使います。紙の献立表でも進められます。',
+link:'学校給食レシピ',url:'https://studiotomo1976.github.io/fujinoeland/recipes.html',prep:'学校給食レシピの一覧から料理を一品選びます。絵と材料表を使います。紙の献立表でも進められます。',
 slides:['このトーストには、何がのっているかな？　絵のどこを見て、そう思ったの？','色や形は手がかりになるね。ほかの料理でも、見えたものと材料表をくらべよう。','絵だけではわからなかった材料はあったかな？　何を見てわかったのかな？'],
 steps:[[1,'トーストの絵を見せ、緑色の輪など、予想のもとになった形や色を聞きます。'],[3,'別の一品をレシピで見せ、使っていそうな材料を予想します。次に材料表を見て確かめます。'],[1,'「絵から予想したのは○○。材料表でわかったのは△△」とペアで話します。']],
-tip:'「レシピを見る」では料理名や食材で検索できます。最初のトーストの絵は観察用です。実際の使用食材は学校の資料で確かめます。'},
+tip:'一覧では料理名や食材で検索できます。最初のトーストの絵は観察用です。実際の使用食材は学校の資料で確かめます。'},
 {key:'people',grade:5,art:1,alt:'カレーライスやサラダ、牛乳などの給食を運ぶふーぴょん',topic:'給食を支える仕事',parts:['一皿の', '向こうに', 'いる人'],look:'二つの仕事を挙げ、一方がもう一方をどう支えるか話している。',aim:'給食に関わる人と仕事の順序をたどり、役割がどうつながるかを考えます。',
 link:'給食室の一日',url:'https://www.fujinoe.com/works.html',prep:'黒板に「育てる・運ぶ・調理する・配る」と書きます。今日の献立に置き換えても使えます。',
 slides:['このカレーに入るにんじんが、畑から教室へ届くまで、どんな人が関わるだろう？','たとえば、育てる人、運ぶ人、調理する人。次の人に何を渡しているのかな？','「○○さんが、△△してくれるから、□□できる」。一人選んで、続きの言葉を考えよう。'],
@@ -270,6 +270,7 @@ function filter(){
 }
 function reset(){ $('time').value=$('grade').value='0';filter(); }
 function printCopy(l){
+ window.landStat?.('lesson');
  single=l;
  $('copies').innerHTML=(l?[l]:chosen).map(sheet).join('');
  window.print();
@@ -293,6 +294,7 @@ function paint(n){
  board.scrollTop=0;
 }
 function project(l,btn){
+ window.landStat?.('lesson');
  current=l;opener=btn;board.setAttribute('data-grade',String(l.grade));
  $('board-title').textContent=l.grade===1?'きゅうしょくの じかん':l.title;
  $('art').src=imagePath(l);$('art').alt=l.alt;
@@ -319,7 +321,7 @@ function expand(el,open){
 }
 cards.forEach((el,i)=>{
  const l=lessons[i],btn=el.querySelector('.show');
- el.querySelector('.toggle').onclick=()=>expand(el,el.querySelector('.guide').hidden);
+ el.querySelector('.toggle').onclick=()=>{const opening=el.querySelector('.guide').hidden;if(opening)window.landStat?.('lesson');expand(el,opening)};
  btn.onclick=()=>project(l,btn);
  el.querySelector('.one').onclick=()=>printCopy(l);
  const share=el.querySelector('.share');
@@ -336,6 +338,7 @@ function restore(){
  const el=cards.find(card=>card.id===location.hash.slice(1));
  if(!el)return;
  if(el.hidden)reset();
+ window.landStat?.('lesson');
  expand(el,true);
  requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
 }

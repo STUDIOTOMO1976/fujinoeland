@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="studiotomo-build" content="studiotomo-fujinoeland-21-6-guide-20261229" data-app="FUJINOE_LAND"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#122c4a"><link rel="preload" as="image" fetchpriority="low" media="(orientation:portrait)" href="fl21/sp.webp"><link rel="preload" as="image" fetchpriority="low" media="(orientation:landscape)" href="fl21/pc.webp"><title>ふじのえランド Ver.21.6｜給食クイズとレシピで食育｜株式会社藤江</title><meta name="description" content="株式会社藤江の食育サイト。ふーぴょんと絵本の地図をめぐって、日替わりの給食クイズや学校給食レシピ、給食室のゲームを楽しもう。家庭や授業での使い方も紹介しています。"><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="studiotomo-build" content="studiotomo-fujinoeland-21-7-school-20261229" data-app="FUJINOE_LAND"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#122c4a"><link rel="preload" as="image" fetchpriority="low" media="(orientation:portrait)" href="fl21/sp.webp"><link rel="preload" as="image" fetchpriority="low" media="(orientation:landscape)" href="fl21/pc.webp"><title>ふじのえランド Ver.21.7｜給食クイズとレシピで食育｜株式会社藤江</title><meta name="description" content="株式会社藤江の食育サイト。ふーぴょんと絵本の地図をめぐって、日替わりの給食クイズや学校給食レシピ、給食室のゲームを楽しもう。家庭や授業での使い方も紹介しています。"><style>
 :root{font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;color:#47331f;background:#112946}*{box-sizing:border-box}body{margin:0;min-height:100svh}button,a{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #fd9c21;outline-offset:3px}.hidden{display:none!important}
 .screen{min-height:100svh}.intro,.choose{background:radial-gradient(ellipse at 50% 20%,#335c90 0%,#132944 65%,#09162c 100%);color:white;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}.intro h1,.choose h1{font-size:clamp(22px,4vw,36px);margin:0;color:#fff3d2;text-shadow:0 3px 12px #06162e}.book-box{width:min(90vw,750px);height:min(65svh,630px);position:relative;display:grid;place-items:center}.book-box img{position:absolute;max-width:100%;max-height:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 13px 22px #030915b9);animation:appear .45s ease both}.book-box .panel{width:100%;height:100%;max-height:100%;object-fit:contain}.sparkles{pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff6cf 0 2px,transparent 3px),radial-gradient(circle at 75% 70%,#ffcb5e 0 3px,transparent 4px);background-size:60px 85px,100px 110px;opacity:.55} @keyframes appear{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 .gold-btn{border:0;border-radius:99px;background:linear-gradient(#fff0b4,#f3bc62);color:#5a381d;box-shadow:0 5px 0 #aa7333,0 9px 22px #07152d5c;font-weight:900;padding:11px 23px;min-height:50px}.gold-btn:disabled{opacity:.6;cursor:default}.intro-message{color:#fff4d8;font-size:13px;margin:0;min-height:20px}.char-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(950px,94vw);gap:12px}.char-btn{background:linear-gradient(160deg,#fff,#fff1db);border:4px solid #eec784;color:#5d3c29;border-radius:22px;min-width:0;padding:10px;box-shadow:0 8px 0 #95702f55;display:flex;flex-direction:column;align-items:center;gap:5px}.char-btn img{width:100%;height:min(27vh,230px);object-fit:contain}.char-btn strong{font-size:clamp(12px,1.8vw,20px)}.char-btn:hover,.char-btn:focus-visible{border-color:#ff87b5;transform:translateY(-3px)}.choose small{color:#ffedca}
@@ -1892,14 +1892,14 @@ html.studiotomo-low-power .gx-play:before,html.studiotomo-low-power .book-dots{a
   #park #flMapHelp p+p{margin-top:.4em;clear:both}
   #park #flMapHelp button{position:absolute;top:6px;right:4px;width:38px;height:38px}
 }
-</style></head><body>
+</style><script src="./land-stats.js"></script></head><body>
 <main id="park" tabindex="-1" aria-label="ふじのえランドの地図" class="screen park hidden">
-<div class="viewport" id="viewport" aria-label="ふじのえランドの14ブースの地図"><div class="world" id="world"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="ふじのえランドの見開き背景。中央には金色のふーぴょん銅像。周囲に14ブース。" draggable="false"></div></div>
+<div class="viewport" id="viewport" aria-label="ふじのえランドの9ブースの地図"><div class="world" id="world"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="ふじのえランドの見開き背景。中央には金色のふーぴょん銅像。周囲に9ブース。" draggable="false"></div></div>
 <div class="land-map-ui"><div class="topbar"><div class="brand"><img loading="lazy" decoding="async" class="avatar" id="escort" alt="選んだキャラクター"><span>ふじのえランド</span><span class="visited-count coin-count" id="visitCount" aria-label="本日0枚／12枚、残高0枚">🪙 本日 0/12 · 残高 0</span></div><a class="official-home-link park-home-link" href="https://www.fujinoe.com/">↩ 藤江公式サイトへ戻る</a></div></div>
 <div id="coinToast" class="coin-toast" role="status" aria-live="polite" aria-atomic="true"></div><div class="map-controls"><p class="help" id="modeHelp">ブースをタップ・クリックすると直接開きます。地図はドラッグで動かせます。</p><div class="buttons"><button id="farBtn" type="button">🏰 奥へ</button><button id="nearBtn" type="button">🌸 手前へ</button><button id="allBtn" type="button">🗺️ 全体</button><button id="zoomIn" type="button" aria-label="地図を拡大">＋</button><button id="zoomOut" type="button" aria-label="地図を縮小">－</button></div></div>
 <div class="touch-tip" id="touchTip">ブースを選んでね</div>
 <div class="focus-card hidden" id="focusCard" role="region" aria-label="ブースの案内"><button class="close" id="closeCard" aria-label="案内を閉じる">×</button><h2 id="focusTitle"></h2><p id="focusDesc"></p><div class="panel-actions"><button type="button" id="returnAll">全体に戻る</button><a href="#" id="enterLink" target="_blank" rel="noopener noreferrer">このコンテンツへ</a></div></div></div>
-<div class="destinations" id="destinations" aria-label="12ブース一覧"></div><p class="status" id="status" role="status" aria-live="polite"></p><p class="foot">キャラクター図鑑とガチャはランドの中で遊べます｜選んだキャラクターでカーソルが変わります</p></main>
+<div class="destinations" id="destinations" aria-label="ブース一覧"></div><p class="status" id="status" role="status" aria-live="polite"></p><p class="foot">キャラクター図鑑とガチャはランドの中で遊べます｜選んだキャラクターでカーソルが変わります</p></main>
 <section id="attractionOverlay" class="modal-backdrop hidden" aria-label="ランド内コンテンツ">
 <div id="attractionDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
 <button id="modalClose" class="modal-close" type="button" aria-label="戻る">×</button>
@@ -1967,7 +1967,7 @@ html.studiotomo-low-power .gx-play:before,html.studiotomo-low-power .book-dots{a
     <div class="gx-help-sections">
       <div class="gx-help-section"><span class="gx-help-section-icon" aria-hidden="true">🪙</span>
         <h3>コインをあつめよう</h3>
-        <p>ゲームなどの対象9ブースで各1枚、ブース案内の「日替わりクイズ」で1問正解につき1枚。<strong>1日最大12枚</strong>です。お買い物やSNSの利用は不要です。</p>
+        <p>ゲームなどの対象9ブースで各1枚、ブース案内の「日替わりクイズ」で1問正解につき1枚。<strong>1日最大12枚</strong>です。ガチャは無料で遊べます。</p>
         <p>日本時間の午前0時にその日の獲得枠はリセット。<strong>残高は翌日へ持ち越せます。</strong></p>
         <div id="gxHelpCoinBalance" class="gx-help-balance" aria-live="polite">本日 0/12　｜　残高 0枚　｜　獲得累計 0枚　｜　使用 0枚</div>
       </div>
@@ -2004,13 +2004,13 @@ html.studiotomo-low-power .gx-play:before,html.studiotomo-low-power .book-dots{a
 'use strict';
 const ASSETS={}; // Legacy opening map frames removed.
 
-const PLACES=[{"id":"explore","name":"給食室の秘密（ゲーム）","url":"https://studiotomo1976.github.io/FKH/","x":0.19,"y":0.289,"desc":"給食室の秘密をゲームで探検しよう。"},{"id":"characters","name":"キャラクター紹介","url":"https://studiotomo1976.github.io/FC/","x":0.394,"y":0.291,"desc":"ふーぴょんと仲間たちの秘密を知ろう。"},{"id":"recipe","name":"学校給食レシピ","url":"https://studiotomo1976.github.io/FMA/","x":0.625,"y":0.291,"desc":"おうちでも、あの給食の味を楽しもう。"},{"id":"quiz","name":"給食クイズ","url":"https://studiotomo1976.github.io/FQ/","x":0.814,"y":0.289,"desc":"給食博士をめざしてクイズにチャレンジ。"},{"id":"illustrations","name":"給食ミュージアム（ゲーム＆イラスト集）","url":"https://studiotomo1976.github.io/FM/","x":0.186,"y":0.472,"desc":"ゲームと給食イラストを楽しもう。"},{"id":"line","name":"LINEスタンプ","url":"https://store.line.me/stickershop/author/2053957/ja","x":0.247,"y":0.656,"desc":"ふーぴょんたちのスタンプを見に行こう。"},{"id":"shop","name":"オリジナルショップ","url":"https://suzuri.jp/STUDIOTOMO/products","x":0.466,"y":0.663,"desc":"ふーぴょんのグッズを見てみよう。"},{"id":"story","name":"学校給食未来録","url":"https://ncode.syosetu.com/n4266lj/","x":0.806,"y":0.478,"desc":"学校給食をテーマにした物語を読もう。"},{"id":"game","name":"SCHOOL LUNCH COOK（ゲーム）","url":"https://studiotomo1976.github.io/school-lunch-cook/","x":0.728,"y":0.657,"desc":"ふーぴょんたちと給食づくりに挑戦！"},{"id":"gacha","name":"ふじのえガチャ","url":"","x":0.363,"y":0.813,"desc":"わくわくのガチャコーナー。"},{"id":"youtube","name":"YouTube","url":"https://www.youtube.com/channel/UCtdTrKtPgWd4hHwuv9qFtww/videos","x":0.589,"y":0.813,"desc":"藤江の仕事や仲間を動画で知ろう。"},{"id":"instagram","name":"Instagram","url":"https://www.instagram.com/fujinoe1976/","x":0.802,"y":0.812,"desc":"藤江の毎日の魅力を写真と動画で。"}]; const CHARACTERS=[{"id":"fu","name":"ふーぴょん","quote":"みんなと一緒に絵本の世界へ！"},{"id":"shiro","name":"しろっぷ","quote":"いっしょにランドを楽しもう♪"},{"id":"piyo","name":"ぴよっちゅ","quote":"新しい発見が待ってるよ！"},{"id":"fox","name":"キツネのなかま","quote":"なまえはまだ決まっていないよ"}];
+const PLACES=[{"id":"explore","name":"給食室の秘密（ゲーム）","url":"https://studiotomo1976.github.io/FKH/","x":0.19,"y":0.289,"desc":"給食室の秘密をゲームで探検しよう。"},{"id":"characters","name":"キャラクター紹介","url":"https://studiotomo1976.github.io/FC/","x":0.394,"y":0.291,"desc":"ふーぴょんと仲間たちの秘密を知ろう。"},{"id":"recipe","name":"学校給食レシピ","url":"./recipes.html","x":0.625,"y":0.291,"desc":"おうちでも、あの給食の味を楽しもう。"},{"id":"quiz","name":"給食クイズ","url":"https://studiotomo1976.github.io/FQ/","x":0.814,"y":0.289,"desc":"給食博士をめざしてクイズにチャレンジ。"},{"id":"illustrations","name":"給食ミュージアム（ゲーム＆イラスト集）","url":"https://studiotomo1976.github.io/FM/","x":0.186,"y":0.472,"desc":"ゲームと給食イラストを楽しもう。"},{"id":"game","name":"SCHOOL LUNCH COOK（ゲーム）","url":"https://studiotomo1976.github.io/school-lunch-cook/","x":0.728,"y":0.657,"desc":"ふーぴょんたちと給食づくりに挑戦！"},{"id":"gacha","name":"ふじのえガチャ","url":"","x":0.363,"y":0.813,"desc":"わくわくのガチャコーナー。"}]; const CHARACTERS=[{"id":"fu","name":"ふーぴょん","quote":"みんなと一緒に絵本の世界へ！"},{"id":"shiro","name":"しろっぷ","quote":"いっしょにランドを楽しもう♪"},{"id":"piyo","name":"ぴよっちゅ","quote":"新しい発見が待ってるよ！"},{"id":"fox","name":"キツネのなかま","quote":"なまえはまだ決まっていないよ"}];
 const $=id=>document.getElementById(id);
 const world=$('world'), viewport=$('viewport'), card=$('focusCard');
 let selected=null, zoom=1,dx=0,dy=0, baseW=1536,baseH=1024;
 // Ver.14: コインは日本時間0:00に日次獲得枠を更新。累計と旧訪問履歴は消さない。
 const COIN_STATE_KEY='fujinoeland_coins_daily_v14';
-// v21.6 preserves previously earned coins. No reward for outbound shop, social or fiction links.
+// v21.7 preserves previously earned coins. No reward for outbound shop, social or fiction links.
 const OUTSIDE_LAND=new Set(['line','shop','story','youtube','instagram']);
 const DAILY_BOOTHS=[
  ['explore','給食室のひみつ'],['characters','キャラクター紹介'],['recipe','学校給食レシピ'],
@@ -2135,7 +2135,7 @@ function freshPlaceUrl(p){
   if(!p||!p.url)return p?.url||'';
   try{
     const u=new URL(p.url,location.href);
-    if(u.protocol==='https:'&&u.hostname==='studiotomo1976.github.io'){
+    if(p.id!=='recipe'&&u.protocol==='https:'&&u.hostname==='studiotomo1976.github.io'){
       u.searchParams.set('_land_latest',String(Date.now()));
     }
     return u.href;
@@ -2443,7 +2443,7 @@ window.FujinoeCrewEncyclopedia={openCover:showCover};status();showCover();
  park.insertBefore(stage,viewport);stage.appendChild(viewport);
  if(focus)stage.appendChild(focus);
  const dock=document.createElement('div');dock.className='fujinoe-dock';
- dock.setAttribute('aria-label','14のブースと地図の操作');
+ dock.setAttribute('aria-label','9つのブースと地図の操作');
  park.insertBefore(dock,header);
  dock.appendChild(header);dock.appendChild(controls);dock.appendChild(destinations);
  if(status)dock.appendChild(status);
@@ -2576,16 +2576,15 @@ window.FujinoeCrewEncyclopedia={openCover:showCover};status();showCover();
   const park=document.getElementById('park');
   if(!park||park.querySelector('.ft-map'))return;
   const linkNames={explore:'給食室の秘密（ゲーム）',characters:'キャラクター紹介',
-    recipe:'学校給食レシピ',quiz:'給食クイズ',illustrations:'給食ミュージアム（ゲーム＆イラスト集）',
-    line:'LINEスタンプ',shop:'ふーぴょんオリジナルショップ',story:'学校給食未来録',
-    game:'SCHOOL LUNCH COOK（ゲーム）',gacha:'ふじのえガチャ',youtube:'YouTube',
-    cinema:'映画館　オープニングを再生（20秒）',instagram:'Instagram',advance:'FU-PYON ADVANCE（ゲーム）',foodmatch:'FU-PYON FOOD MATCH（ゲーム）'};
+    recipe:'学校給食レシピ一覧（24品）',quiz:'給食クイズ',illustrations:'給食ミュージアム（ゲーム＆イラスト集）',
+    game:'SCHOOL LUNCH COOK（ゲーム）',gacha:'ふじのえガチャ（無料）',
+    cinema:'映画館　オープニングを再生（20秒）',advance:'FU-PYON ADVANCE（ゲーム）',foodmatch:'FU-PYON FOOD MATCH（ゲーム）'};
   // The last two game destinations have art on the map but no legacy card.
   const advanceUrl='https://studiotomo1976.github.io/FAD/';
   const foodMatchUrl='https://studiotomo1976.github.io/FMA/';
-  const boothOrder=['explore','characters','recipe','quiz','illustrations','line',
-    'shop','story','game','gacha','youtube','instagram','advance','foodmatch'];
-const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[401,528,254,149.41176470588235],"recipe":[1113.5,531,255,150],"illustrations":[100.5,552,269,158.23529411764707],"quiz":[1404.5,549,251,147.64705882352942],"line":[421.5,691,233,137.05882352941177],"story":[1120,694,234,137.64705882352942],"characters":[725.5,501,322,381.98039215686276],"gacha":[153.5,718,181,157.2189781021898],"advance":[1395.5,707,247,145.2941176470588],"foodmatch":[1391,868,262,154.11764705882354],"youtube":[370,842,240,141.1764705882353],"shop":[626,888,250,147.05882352941177],"instagram":[903.5,891,227,133.52941176470588],"game":[1142,851,248,145.88235294117646]},"src":"fl21/pc.webp"},"mobile":{"W":1086,"H":1567,"spots":{"explore":[46.5,322,301,177.05882352941177],"recipe":[739.5,322,301,177.05882352941177],"illustrations":[41.5,508,299,175.88235294117646],"quiz":[763.5,689,277,162.94117647058823],"line":[42.5,687,279,164.11764705882354],"story":[744,509,292,171.76470588235293],"characters":[350,355,386,457.9019607843137],"gacha":[91,868,224,194.56934306569343],"advance":[741,862,300,176.47058823529412],"foodmatch":[608.5,1162,283,166.47058823529412],"youtube":[330,1043,230,135.2941176470588],"shop":[389.5,864,301,177.05882352941177],"instagram":[692,1034,228,134.11764705882354],"game":[303.5,1179,271,159.41176470588235]},"src":"fl21/sp.webp"}},icons={"explore":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#fffefa\" d=\"M15 37C.5 36 1 14 17 14q3 0 5 1C25 4 43 4 45 16c14-5 23 17 5 21v16q-16 5-35 0Z\"/><path fill=\"#bcdfee\" d=\"M15 44q16 4 35 0v9q-16 5-35 0Z\"/><path d=\"m24 37-1-7m10 8V28m8 9 1-7M22 15q-1 2-1 5\"/><path d=\"M28 17q2-4 7-3\" stroke=\"#ef9a62\" stroke-width=\"3.5\"/></svg>","characters":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 7h33q5 0 5 5v41H16a6 6 0 0 1-6-6V13q0-6 6-6Z\" fill=\"#bce2dd\"/><path d=\"M15 46h39q-4 5 0 11H15c-7 0-7-11 0-11Z\" fill=\"#fffefa\"/><path d=\"M18 8v37M45 51H27\"/><path fill=\"#fffefa\" d=\"M29 26c-6-15 2-18 5-3h4c3-15 11-12 5 3 8 7 2 14-7 14s-15-7-7-14Z\"/><path d=\"M29 51v9l-4-2-4 2v-9Z\" fill=\"#ffba9a\"/></svg>","recipe":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 14q0-4 4-4h28q4 0 4 4v38q0 4-4 4H13q-4 0-4-4Z\" fill=\"#fffefa\"/><path d=\"M18 8h5q0-7 8-4 2 1 2 4h5v8H18Z\" fill=\"#ffd6ac\"/><path d=\"M16 25h9m-9 8h8m-8 8h20m-20 7h13\"/><path d=\"M31 26c-4 7-1 9 3 8 5-1 6-6 2-10q-2-2-5 2Z\" fill=\"#bce2dd\"/><path d=\"M47 26c0-13 12-17 13-2q.5 9-5 11l1 18c0 5-7 5-7 0l2-18q-4-2-4-9Z\" fill=\"#ffd6ac\"/></svg>","quiz":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#ffd6ac\" d=\"m42 36 15 15c5 5-1 11-6 7L35 42Z\"/><circle cx=\"26\" cy=\"26\" r=\"21\" fill=\"#bce2dd\"/><circle cx=\"26\" cy=\"26\" r=\"16\" fill=\"#fffefa\"/><path d=\"M20.5 22q1-7 8-5c4 1 5 7 0 9q-3 1-3 4\" stroke-width=\"3.2\"/><circle cx=\"25.5\" cy=\"35.5\" r=\"1.9\" fill=\"#213e56\" stroke=\"none\"/></svg>","illustrations":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#fffefa\" d=\"M9 24h46v25H9Z\"/><path fill=\"#bfdfeb\" d=\"M9 24h6v25H9Zm20 0h6v25h-6Zm20 0h6v25h-6Z\"/><path fill=\"#ffd6ac\" d=\"M5 21 32 6l27 15v4H5Z\"/><circle cx=\"32\" cy=\"17\" r=\"3.4\" fill=\"#fffefa\"/><path d=\"M7 49h50v5H7Z\" fill=\"#ffd6ac\"/><path d=\"M3 58h58M12 29h3m17 0h3m17 0h3\"/></svg>","line":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60 27c0 13-14 22-27 30-3 2-5 2-4-2l1-5q0-1-3-1C13 47 4 39 4 27S17 5 32 5s28 9 28 22Z\" fill=\"#bce2dd\"/><path d=\"M14 22v11h6m5-11v11m6 0V22l8 11V22m12 0h-7v11h7m-7-5.5h6\" stroke-width=\"2.9\"/></svg>","shop":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#ffddb9\" d=\"M9 29H55V56H9Z\"/><path fill=\"#fff6e3\" d=\"M5 20H59V31H5Z\"/><path fill=\"#a9dcd6\" d=\"M27 20H37V56H27Z\"/><path fill=\"#a9dcd6\" d=\"M32 20C20 20 11 17 12 11S25 3 32 20C38 4 51 5 52 11S43 20 32 20Z\"/><path d=\"M23 12Q29 17 32 20L41 12M6 31H58\"/><rect x=\"27\" y=\"15\" width=\"10\" height=\"8\" rx=\"3.5\" fill=\"#bce2dd\"/></svg>","story":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16q15-4 28 3 13-7 28-3v38q-14-4-28 2-14-6-28-2Z\" fill=\"#bcdfee\"/><path d=\"M9 10q13-2 23 5 10-7 23-5v37q-13-2-23 5-10-7-23-5Zm23 5v37\" fill=\"#fffefa\"/><path d=\"M15 21q6 0 11 3m-11 5q6 0 11 3m-11 5q6 0 11 3m12-8q5-3 11-3m-11 11q5-3 11-3\" stroke-width=\"2\"/><path d=\"M40 11v13l4-3 4 2V10Z\" fill=\"#ffba9a\"/></svg>","game":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 33H3v6h8m42-6h8v6h-8\"/><path d=\"M11 29h42v20q0 6-6 6H17q-6 0-6-6Z\" fill=\"#bfdfeb\"/><path d=\"M8 29q24-16 48 0Z\" fill=\"#fffefa\"/><path d=\"M27 21v-4q0-2 2-2h6q2 0 2 2v4Z\" fill=\"#ffd6ac\"/><path d=\"M18 36v10\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M19 16c-5-5 4-7 0-12m26 12c-5-5 4-7 0-12\" stroke=\"#d97743\"/></svg>","gacha":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 11h36v16q0 8-8 10H22q-8-2-8-10Z\" fill=\"#fffefa\"/><path d=\"M14 12q1-7 6-7h24q5 0 6 7Z\" fill=\"#ffba9a\"/><circle cx=\"22\" cy=\"27\" r=\"6\" fill=\"#bcdfee\"/><circle cx=\"33\" cy=\"21\" r=\"6\" fill=\"#ffd6ac\"/><circle cx=\"40\" cy=\"30\" r=\"6\" fill=\"#bce2dd\"/><path d=\"M15 35h34l4 22H11Z\" fill=\"#ffba9a\"/><circle cx=\"26\" cy=\"45\" r=\"6.5\" fill=\"#fffefa\"/><path d=\"M20 45h12m6-3h6m-6 7h5M8 57h48\"/></svg>","youtube":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 32C4 15 6 13 16 12q16-1 32 0c10 1 12 3 12 20s-2 19-12 20q-16 1-32 0C6 51 4 49 4 32Z\" fill=\"#ff9d8a\"/><path d=\"m26 22 17 10-17 10Z\" fill=\"#fffefa\"/></svg>","instagram":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"50\" height=\"50\" rx=\"14\" fill=\"#f6c6c2\"/><path d=\"M8.3 36q23-6 47.4 6.5 0 13-13 13H21q-12.7 0-12.7-13Z\" stroke=\"none\" fill=\"#ffd6ac\"/><circle cx=\"32\" cy=\"32\" r=\"12\" fill=\"#fffefa\"/><circle cx=\"46.5\" cy=\"17.5\" r=\"3.2\" stroke=\"none\" fill=\"#213e56\"/></svg>","advance":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 20q5-11 17-6h10q12-5 17 6 7 17 5 27c-3 10-12 5-19-6H24C17 52 8 57 5 47Q3 37 10 20Z\" fill=\"#bce2dd\"/><path d=\"M14 28h12m-6-6v12\" stroke-width=\"3.6\"/><circle cx=\"41\" cy=\"31\" r=\"3.8\" fill=\"#fffefa\"/><circle cx=\"49\" cy=\"24\" r=\"3.8\" fill=\"#ffba9a\"/></svg>","foodmatch":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 18C17 11 6 22 6 35c0 12 10 22 26 22s26-10 26-22c0-13-11-24-26-17Z\" fill=\"#ffa491\"/><path d=\"M31 17Q29 9 24 5q10 0 11 11l10-5-5 8 8 4-12 1-4 7-4-7-13 1 9-6-6-8Z\" fill=\"#bce2b5\"/><path d=\"M14 37q0-5 4-8\" stroke=\"#fffefa\" stroke-width=\"4\"/></svg>","cinema":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path fill=\"#bcdfee\" d=\"M7 26h50v27q0 5-5 5H12q-5 0-5-5Z\"/>\n  <path fill=\"#fffefa\" d=\"M7 23h48q2 0 2 2v7H7Z\"/>\n  <path fill=\"#ffd6ac\" d=\"M7 23h8l6 9H7Zm18 0h9l6 9h-9Zm19 0h9l4 6v3h-7Z\"/>\n  <g transform=\"rotate(-13 8 23)\">\n    <path fill=\"#fffefa\" d=\"M6 23v-7q0-3 3-3h45q2 0 2 2v8Z\"/>\n    <path fill=\"#ffd6ac\" d=\"M6 23v-7q0-3 3-3h12l-6 10Zm19 0 6-10h9l-6 10Zm19 0 6-10h4q2 0 2 2v3l-3 5Z\"/>\n    <circle cx=\"11\" cy=\"18\" r=\"1.7\" fill=\"#213e56\" stroke=\"none\"/>\n  </g>\n  <path d=\"m26 37 14 8-14 8Z\" fill=\"#ffba9a\"/>\n</svg>\n"},captions={"explore":"給食室の秘密","characters":"キャラクター紹介","recipe":"学校給食レシピ","quiz":"給食クイズ","illustrations":"給食ミュージアム<small>（ゲーム＆イラスト集）</small>","line":"LINEスタンプ","shop":"<small>ふーぴょん</small>オリジナルショップ","story":"学校給食未来録","game":"<strong>SCHOOL LUNCH COOK</strong>","gacha":"ふじのえガチャ","youtube":"YouTube","instagram":"Instagram","advance":"<strong>FU-PYON ADVANCE</strong>","foodmatch":"<strong>FU-PYON FOOD MATCH</strong>"},graphics={"explore":"fl21/explore.webp","characters":"fl21/statue.webp","recipe":"fl21/recipe.webp","quiz":"fl21/quiz.webp","illustrations":"fl21/illustrations.webp","line":"fl21/line.webp","shop":"fl21/shop.webp","story":"fl21/story.webp","game":"fl21/game.webp","gacha":"fl21/gacha.webp","youtube":"fl21/youtube.webp","instagram":"fl21/instagram.webp","advance":"fl21/advance.webp","foodmatch":"fl21/match.webp"};
+  const boothOrder=['explore','characters','recipe','quiz','illustrations',
+    'game','gacha','advance','foodmatch'];
+const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[395,542,280,164.7058823529412],"recipe":[1095,542,280,164.7058823529412],"illustrations":[100.5,552,269,158.23529411764707],"quiz":[1380,563,265,155.88235294117646],"characters":[725.5,501,322,381.98039215686276],"gacha":[153.5,718,181,157.2189781021898],"advance":[1370,779,272,160.0],"foodmatch":[430,824,285,167.64705882352942],"game":[1054,824,285,167.64705882352942]},"src":"fl21/pc.webp"},"mobile":{"W":1086,"H":1567,"spots":{"explore":[46.5,322,301,177.05882352941177],"recipe":[739.5,322,301,177.05882352941177],"illustrations":[40,567,303,178.23529411764707],"quiz":[743,567,303,178.23529411764707],"characters":[350,355,386,457.9019607843137],"gacha":[91,868,224,194.56934306569343],"advance":[737,835,305,179.41176470588235],"foodmatch":[640,1115,333,195.88235294117646],"game":[265,1115,333,195.88235294117646]},"src":"fl21/sp.webp"}},icons={"explore":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#fffefa\" d=\"M15 37C.5 36 1 14 17 14q3 0 5 1C25 4 43 4 45 16c14-5 23 17 5 21v16q-16 5-35 0Z\"/><path fill=\"#bcdfee\" d=\"M15 44q16 4 35 0v9q-16 5-35 0Z\"/><path d=\"m24 37-1-7m10 8V28m8 9 1-7M22 15q-1 2-1 5\"/><path d=\"M28 17q2-4 7-3\" stroke=\"#ef9a62\" stroke-width=\"3.5\"/></svg>","characters":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 7h33q5 0 5 5v41H16a6 6 0 0 1-6-6V13q0-6 6-6Z\" fill=\"#bce2dd\"/><path d=\"M15 46h39q-4 5 0 11H15c-7 0-7-11 0-11Z\" fill=\"#fffefa\"/><path d=\"M18 8v37M45 51H27\"/><path fill=\"#fffefa\" d=\"M29 26c-6-15 2-18 5-3h4c3-15 11-12 5 3 8 7 2 14-7 14s-15-7-7-14Z\"/><path d=\"M29 51v9l-4-2-4 2v-9Z\" fill=\"#ffba9a\"/></svg>","recipe":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 14q0-4 4-4h28q4 0 4 4v38q0 4-4 4H13q-4 0-4-4Z\" fill=\"#fffefa\"/><path d=\"M18 8h5q0-7 8-4 2 1 2 4h5v8H18Z\" fill=\"#ffd6ac\"/><path d=\"M16 25h9m-9 8h8m-8 8h20m-20 7h13\"/><path d=\"M31 26c-4 7-1 9 3 8 5-1 6-6 2-10q-2-2-5 2Z\" fill=\"#bce2dd\"/><path d=\"M47 26c0-13 12-17 13-2q.5 9-5 11l1 18c0 5-7 5-7 0l2-18q-4-2-4-9Z\" fill=\"#ffd6ac\"/></svg>","quiz":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#ffd6ac\" d=\"m42 36 15 15c5 5-1 11-6 7L35 42Z\"/><circle cx=\"26\" cy=\"26\" r=\"21\" fill=\"#bce2dd\"/><circle cx=\"26\" cy=\"26\" r=\"16\" fill=\"#fffefa\"/><path d=\"M20.5 22q1-7 8-5c4 1 5 7 0 9q-3 1-3 4\" stroke-width=\"3.2\"/><circle cx=\"25.5\" cy=\"35.5\" r=\"1.9\" fill=\"#213e56\" stroke=\"none\"/></svg>","illustrations":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#fffefa\" d=\"M9 24h46v25H9Z\"/><path fill=\"#bfdfeb\" d=\"M9 24h6v25H9Zm20 0h6v25h-6Zm20 0h6v25h-6Z\"/><path fill=\"#ffd6ac\" d=\"M5 21 32 6l27 15v4H5Z\"/><circle cx=\"32\" cy=\"17\" r=\"3.4\" fill=\"#fffefa\"/><path d=\"M7 49h50v5H7Z\" fill=\"#ffd6ac\"/><path d=\"M3 58h58M12 29h3m17 0h3m17 0h3\"/></svg>","story":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16q15-4 28 3 13-7 28-3v38q-14-4-28 2-14-6-28-2Z\" fill=\"#bcdfee\"/><path d=\"M9 10q13-2 23 5 10-7 23-5v37q-13-2-23 5-10-7-23-5Zm23 5v37\" fill=\"#fffefa\"/><path d=\"M15 21q6 0 11 3m-11 5q6 0 11 3m-11 5q6 0 11 3m12-8q5-3 11-3m-11 11q5-3 11-3\" stroke-width=\"2\"/><path d=\"M40 11v13l4-3 4 2V10Z\" fill=\"#ffba9a\"/></svg>","game":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 33H3v6h8m42-6h8v6h-8\"/><path d=\"M11 29h42v20q0 6-6 6H17q-6 0-6-6Z\" fill=\"#bfdfeb\"/><path d=\"M8 29q24-16 48 0Z\" fill=\"#fffefa\"/><path d=\"M27 21v-4q0-2 2-2h6q2 0 2 2v4Z\" fill=\"#ffd6ac\"/><path d=\"M18 36v10\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M19 16c-5-5 4-7 0-12m26 12c-5-5 4-7 0-12\" stroke=\"#d97743\"/></svg>","gacha":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 11h36v16q0 8-8 10H22q-8-2-8-10Z\" fill=\"#fffefa\"/><path d=\"M14 12q1-7 6-7h24q5 0 6 7Z\" fill=\"#ffba9a\"/><circle cx=\"22\" cy=\"27\" r=\"6\" fill=\"#bcdfee\"/><circle cx=\"33\" cy=\"21\" r=\"6\" fill=\"#ffd6ac\"/><circle cx=\"40\" cy=\"30\" r=\"6\" fill=\"#bce2dd\"/><path d=\"M15 35h34l4 22H11Z\" fill=\"#ffba9a\"/><circle cx=\"26\" cy=\"45\" r=\"6.5\" fill=\"#fffefa\"/><path d=\"M20 45h12m6-3h6m-6 7h5M8 57h48\"/></svg>","advance":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 20q5-11 17-6h10q12-5 17 6 7 17 5 27c-3 10-12 5-19-6H24C17 52 8 57 5 47Q3 37 10 20Z\" fill=\"#bce2dd\"/><path d=\"M14 28h12m-6-6v12\" stroke-width=\"3.6\"/><circle cx=\"41\" cy=\"31\" r=\"3.8\" fill=\"#fffefa\"/><circle cx=\"49\" cy=\"24\" r=\"3.8\" fill=\"#ffba9a\"/></svg>","foodmatch":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 18C17 11 6 22 6 35c0 12 10 22 26 22s26-10 26-22c0-13-11-24-26-17Z\" fill=\"#ffa491\"/><path d=\"M31 17Q29 9 24 5q10 0 11 11l10-5-5 8 8 4-12 1-4 7-4-7-13 1 9-6-6-8Z\" fill=\"#bce2b5\"/><path d=\"M14 37q0-5 4-8\" stroke=\"#fffefa\" stroke-width=\"4\"/></svg>","cinema":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#213e56\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path fill=\"#bcdfee\" d=\"M7 26h50v27q0 5-5 5H12q-5 0-5-5Z\"/>\n  <path fill=\"#fffefa\" d=\"M7 23h48q2 0 2 2v7H7Z\"/>\n  <path fill=\"#ffd6ac\" d=\"M7 23h8l6 9H7Zm18 0h9l6 9h-9Zm19 0h9l4 6v3h-7Z\"/>\n  <g transform=\"rotate(-13 8 23)\">\n    <path fill=\"#fffefa\" d=\"M6 23v-7q0-3 3-3h45q2 0 2 2v8Z\"/>\n    <path fill=\"#ffd6ac\" d=\"M6 23v-7q0-3 3-3h12l-6 10Zm19 0 6-10h9l-6 10Zm19 0 6-10h4q2 0 2 2v3l-3 5Z\"/>\n    <circle cx=\"11\" cy=\"18\" r=\"1.7\" fill=\"#213e56\" stroke=\"none\"/>\n  </g>\n  <path d=\"m26 37 14 8-14 8Z\" fill=\"#ffba9a\"/>\n</svg>\n"},captions={"explore":"給食室の秘密","characters":"キャラクター紹介","recipe":"学校給食レシピ<small>24品の一覧</small>","quiz":"給食クイズ","illustrations":"給食ミュージアム<small>（ゲーム＆イラスト集）</small>","game":"<strong>SCHOOL LUNCH COOK</strong>","gacha":"ふじのえガチャ<small>無料</small>","advance":"<strong>FU-PYON ADVANCE</strong>","foodmatch":"<strong>FU-PYON FOOD MATCH</strong>"},graphics={"explore":"fl21/explore.webp","characters":"fl21/statue.webp","recipe":"fl21/recipe.webp","quiz":"fl21/quiz.webp","illustrations":"fl21/illustrations.webp","game":"fl21/game.webp","gacha":"fl21/gacha.webp","advance":"fl21/advance.webp","foodmatch":"fl21/match.webp"};
 
   const root=document.createElement('div');root.className='ft-map';
   const ribbon=document.createElement('div');ribbon.className='fl-bar';root.appendChild(ribbon);
@@ -2724,14 +2723,7 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[401,528,254,149.411
       a.appendChild(fold);scene.appendChild(a);
       const link=makeTarget(frame,dock,id,null,true);
       link.innerHTML=icons[id]+'<span>'+captions[id]+'</span>';
-      const outside=OUTSIDE_LAND.has(id);
-      if(outside){
-        const caption=link.querySelector('span');
-        const note=document.createElement('small');note.textContent='外部サイト ↗';note.className='fl-away';
-        caption.append(note);
-      }
-      link.setAttribute('aria-label',(i+1)+'番 '+linkNames[id]+(outside?'（外部サイト）':''));
-      if(outside)a.setAttribute('aria-label',linkNames[id]+'（外部サイト）');
+      link.setAttribute('aria-label',(i+1)+'番 '+linkNames[id]);
       group.appendChild(link);
     });
     dock.addEventListener('click',e=>{
@@ -2943,7 +2935,7 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[401,528,254,149.411
   help.addEventListener('keydown',e=>{
     if(e.key==='Escape'){e.preventDefault();help.querySelector('button').click()}
   });
-  // A single lesson strip moves with the guide. No interstitials, new storage keys, or tracking.
+  // The lesson strip moves with the guide.
   const study=document.createElement('section');
   study.id='flStudy';study.setAttribute('aria-label','食育のひろば');
   study.innerHTML=`
@@ -2979,11 +2971,12 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[401,528,254,149.411
         <div><small>中学年から　約5分</small><button type="button" data-learn="explore">給食室のひみつ</button>
           <p>給食室を探検して、家の台所と違う道具や使い方を一つずつ発表してみましょう。</p></div>
         <div><small>親子で　約5分</small><button type="button" data-learn="recipe">学校給食レシピ</button>
-          <p>「レシピを見る」から、きなこ揚げパンを探してみませんか。きなこの原料は何でしょう？</p></div>
+          <p>一覧からきなこ揚げパンを探してみませんか。きなこの原料は何でしょう？</p></div>
       </div>
       <div class="fl-family-info">
         <p><strong>遊び方と記録</strong>　クイズやガチャは無料です。コインやメダルはご利用のブラウザに保存され、別の端末には引き継がれません。共用端末で同じブラウザを使うと記録が共有されます。</p>
-        <p><strong>リンクと閲覧数</strong>　ショップやSNSなどは外部サイトに移動します。コインを集めるための購入や外部サイトの利用は不要です。閲覧数は再読み込みを含むページの表示回数です。</p>
+        <p><strong>ご利用と閲覧数</strong>　ランド内のゲームと教材は無料です。閲覧数は再読み込みを含む表示回数です。</p>
+        <p><strong>利用状況の集計</strong>　教材の改善のため、このブラウザの保存機能で再訪や教材利用の重複を除き、件数を集計します。お名前、クイズの回答内容、検索語は送信しません。</p>
       </div>
       <div class="fl-resources">
         <a href="./shokuiku.html">学校で使える食育教材</a>
@@ -3081,6 +3074,7 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[401,528,254,149.411
   }
   choiceBtns.forEach((b,i)=>b.addEventListener('click',()=>{
     if(quizDay!==japanDay()){refreshDailyCoins();renderQuestion(0,true);return}
+    window.landStat?.('quiz');
     const q=todayQuestions[qIndex];
     if(i!==q.answer){qFeedback.textContent='おしい！ もう一度考えてみよう。';return}
     const won=awardCoin(DAILY_QUESTIONS[qIndex]);
@@ -3159,7 +3153,7 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[401,528,254,149.411
   window.addEventListener('orientationchange',requestSync,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestSync()});
   requestSync();
-  window.FUJINOE_LAND_MAP_VERSION='21.6';
+  window.FUJINOE_LAND_MAP_VERSION='21.7';
   window.FUJINOE_LAND_MAP_HOTSPOTS={desktop:14,mobile:14,desktopMenu:15,mobileMenu:15,legacy:12,coinEligible:9,dailyQuestions:3};
 })();
 
@@ -3281,6 +3275,7 @@ function renderMonth(){const now=japan(),d=DISCOVERIES[now.month-1],claimed=got.
  const feature=el('div',{class:'v18-feature'}),pic=el('div');const img=maskImage(MEDALS[now.month-1],false);img.className='v18-medal'+(claimed?' earned':'');pic.append(img);const content=el('div');content.append(el('h3',{},d.title),el('p',{},d.fact));
  if(claimed){content.append(el('p',{},'獲得済み！ この月のメダルはアルバムに保存されています。'));content.append(button('メダルアルバムを見る',()=>show('album'),true));content.append(button('PNG保存',()=>saveMedal(now.month)));content.append(button('SNSで共有',()=>shareMedal(now.month)));}
  else{content.append(el('p',{class:'v18-q'},d.question));const choices=el('div',{class:'v18-choice'}),feedback=el('p',{class:'v18-feedback',role:'status','aria-live':'polite'},'答えを選んでメダルをゲット！');d.choices.forEach((c,i)=>{const b=button(c,()=>{
+ if(japan().key===now.key)window.landStat?.('monthly');
  if(i!==d.answer){feedback.textContent='もう一度考えてみよう。 '+d.fact;return}
  const fresh=japan();if(fresh.key!==now.key){show('month');return}
  got.add(now.key);if(!save(MEDAL_KEY,[...got])){got.delete(now.key);feedback.textContent='保存できませんでした。プライベートモードなどの保存設定を確認してください。';return}
@@ -3348,7 +3343,7 @@ let played=false;try{played=localStorage.getItem(INTRO_KEY)==='1'}catch(_){}
 if(!played){const visits=read('fujinoeland_visits_v3',[]),coins=read('fujinoeland_coins_daily_v14',null);const prior=(Array.isArray(visits)&&visits.length>0)||(coins&&Number(coins.total)>0);if(prior){played=true;try{localStorage.setItem(INTRO_KEY,'1')}catch(_){}}}
 if(played)window.FujinoeLandReturning=true;
 launch.hidden=park.classList.contains('hidden');
-window.FujinoeLandV18={state:()=>({build:'21.6',currentMonth:japan().key,medals:[...got],cards:ownedPrizes().size,certCards:[...certs],returning:played}),open};
+window.FujinoeLandV18={state:()=>({build:'21.7',currentMonth:japan().key,medals:[...got],cards:ownedPrizes().size,certCards:[...certs],returning:played}),open};
 })();
 </script><style id="studiotomo-v181-map-layout">
 
@@ -3733,13 +3728,13 @@ License: SIL-1.1
 #park .ft-tools{display:flex;gap:5px;align-items:center}
 #park .ft-tools .ft-target{justify-content:center;min-width:42px;min-height:42px;padding:4px 12px;border-radius:26px;border:1px solid #bed3de;white-space:nowrap;font:600 14px/1.2 "Yu Gothic",sans-serif!important}
 #park .ft-tools .ft-target[data-action=plus],#park .ft-tools .ft-target[data-action=minus]{font:400 21px/1 Arial,sans-serif!important;padding:4px}
-#park .ft-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-bottom:1px solid var(--seam)}
+#park .ft-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--seam)}
 #park .ft-dock .ft-grid .ft-menu{grid-column:span 2;border-top:1px solid var(--seam);justify-content:flex-start;min-height:clamp(56px,5.26cqw,73px);padding:.48em 4%;gap:clamp(5px,.66cqw,12px);text-align:left}
 #park .ft-grid .ft-menu span{min-width:0;display:block;word-break:keep-all}
 #park .ft-grid .ft-menu small{display:block;font-size:.8em;letter-spacing:0}
 #park .ft-grid .ft-menu strong{font:600 clamp(13px,1.28cqw,19px)/1.16 Georgia,serif;word-break:normal;text-wrap:balance}
-#park .ft-grid .ft-menu:nth-last-child(-n+2){grid-column:span 3;justify-content:center;padding-inline:3%}
-#park .ft-grid .ft-menu:not(:nth-child(5n+1)):after{position:absolute;content:"";height:55%;border-left:1px solid var(--seam);left:0;top:22%}
+
+#park .ft-grid .ft-menu:not(:nth-child(3n+1)):after{position:absolute;content:"";height:55%;border-left:1px solid var(--seam);left:0;top:22%}
 #park .ft-dock .ft-foot{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:6px}
 #park .ft-foot .ft-control{font:600 14px/1.3 "Yu Gothic",sans-serif!important;padding:4px 8px}
 #park .ft-foot .ft-control[data-action=home]{color:#9f4418!important}
@@ -3753,7 +3748,7 @@ License: SIL-1.1
 #park #v18Launcher .v18-popover{top:calc(100% + 6px)!important;left:auto!important;right:0!important;bottom:auto!important;max-height:calc(100dvh - 73px);overflow-y:auto;z-index:30}
 @container (max-width:940px){
  #park .ft-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
- #park .ft-grid .ft-menu:not(:nth-child(5n+1)):after{content:none}
+
  #park .ft-grid .ft-menu:not(:nth-child(3n+1)):after{position:absolute;content:"";height:55%;border-left:1px solid var(--seam);left:0;top:22%}
  #park .ft-head h2 span{display:none}
  #park .ft-head{gap:6px}
@@ -3775,6 +3770,7 @@ License: SIL-1.1
  #park .ft-dock .ft-grid .ft-menu{grid-column:span 1;justify-content:flex-start;gap:1.3cqw;padding:.55em .85cqw;font-size:clamp(11px,3.28cqw,17px)!important;min-height:clamp(53px,14cqw,72px)}
  #park .ft-grid .ft-menu strong{font-size:clamp(11.5px,3.16cqw,17px)}
  #park .ft-grid .ft-menu svg{width:clamp(25px,8cqw,43px);height:clamp(25px,8cqw,43px)}
+ #park .ft-dock .ft-grid .ft-menu:last-child{grid-column:1/-1;justify-content:center}
  #park .ft-grid .ft-menu:nth-child(odd):after{display:none}
  #park .ft-grid .ft-menu:nth-child(even):after{position:absolute;content:"";height:55%;border-left:1px solid var(--seam);left:0;top:22%}
  #park .ft-foot .ft-control{font-size:13px!important;padding:4px}
@@ -3800,7 +3796,7 @@ const overlay=document.createElement('div');overlay.id='st25Overlay';overlay.hid
 const preview=document.createElement('section');preview.id='st25SpotPreview';preview.hidden=true;preview.setAttribute('role','dialog');preview.setAttribute('aria-labelledby','st25SpotTitle');preview.setAttribute('aria-describedby','st25SpotDesc');preview.innerHTML='<button id="st25SpotClose" type="button" aria-label="閉じる">×</button><h3 id="st25SpotTitle"></h3><p id="st25SpotDesc"></p><div class="st25-actions"><button type="button" id="st25SpotCancel">もどる</button><button type="button" id="st25SpotOpen" class="st25-primary">ここで遊ぶ</button></div>';
 document.body.append(preview,overlay);
 let selected=null,bypass=null,launchLock=false,lastFocus=null;
-const descriptions={explore:'給食室の中を探検して、ひみつを見つけよう。',characters:'ふーぴょんと仲間を紹介する絵本だよ。',recipe:'「レシピを見る」で、きなこ揚げパンなどの給食レシピを探そう。',quiz:'給食のクイズにチャレンジしよう。',illustrations:'給食のイラストやゲームを楽しもう。',line:'公式LINEスタンプを見てみよう。',shop:'オリジナルグッズを見てみよう。',story:'学校給食の物語を読んでみよう。',game:'学校給食をつくるゲームに挑戦しよう。',gacha:'ガチャは無料だよ。集めたコイン1枚で1回まわせるよ。',youtube:'動画を見に行こう。',instagram:'楽しい投稿を見に行こう。',advance:'冒険ゲームに挑戦しよう。',foodmatch:'食べ物のマッチゲームを楽しもう。'};
+const descriptions={explore:'給食室の中を探検して、ひみつを見つけよう。',characters:'ふーぴょんと仲間を紹介する絵本だよ。',recipe:'きなこ揚げパンなど、給食レシピ24品の一覧を見よう。',quiz:'給食のクイズにチャレンジしよう。',illustrations:'給食のイラストやゲームを楽しもう。',game:'学校給食をつくるゲームに挑戦しよう。',gacha:'ガチャは無料だよ。集めたコイン1枚で1回まわせるよ。',advance:'冒険ゲームに挑戦しよう。',foodmatch:'食べ物のマッチゲームを楽しもう。'};
 const closePreview=()=>{
  const from=selected;
  if(from?.isConnected&&preview.contains(document.activeElement))from.focus({preventScroll:true});
@@ -3815,23 +3811,20 @@ spotOpen.addEventListener('click',()=>{
  bypass=el;
  try{el.click()}finally{bypass=null;spotOpen.disabled=false;setTimeout(()=>{launchLock=false},350)}
 });
-// Reuse the existing preview for off-site links, including from the guide and keyboard.
+// Keep a short preview on touch screens. The recipe list is directly accessible.
 park.addEventListener('click',e=>{
  if(e.target.closest?.('[data-panning]'))return;
  const el=e.target.closest?.('.ft-booth[data-dest],.ft-menu[data-dest]');
  if(!el||!park.contains(el)||bypass===el)return;
- const outside=OUTSIDE_LAND.has(el.dataset.dest);
- if(!outside && (!el.classList.contains('ft-booth')||e.detail===0||
-   !(matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches)))return;
+ if(el.dataset.dest==='recipe'||!el.classList.contains('ft-booth')||e.detail===0||
+   !(matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches))return;
  if(overlay.hidden===false)return;
  e.preventDefault();e.stopImmediatePropagation();
  closePreview();selected=el;
  const id=el.dataset.dest;
  $('st25SpotTitle').textContent=el.getAttribute('aria-label')||id;
- const shop=id==='line'||id==='shop';
- const message=shop?'販売サイトが開きます。お買い物は必要ありません。おうちの方と一緒に見てね。':'ランドの外のページが開きます。おうちの方と一緒に見てね。';
- $('st25SpotDesc').textContent=outside?message:descriptions[id]||'このブースを開きます。';
- spotOpen.textContent=outside?'外部サイトを開く ↗':'ここで遊ぶ';
+ $('st25SpotDesc').textContent=descriptions[id]||'このブースを開きます。';
+ spotOpen.textContent='ここで遊ぶ';
  preview.hidden=false;
  el.closest('.ft-render').querySelectorAll('[data-dest="'+id+'"]').forEach(n=>n.classList.add('st25-selected'));
  spotOpen.focus({preventScroll:true});
@@ -3884,7 +3877,7 @@ padButton=document.createElement('button');padButton.id='st25PadStatus';padButto
 function checkPad(){if(document.hidden)return;try{const pads=typeof navigator.getGamepads==='function'?navigator.getGamepads():[];padButton.hidden=!Array.from(pads||[]).some(p=>p&&p.connected)}catch(_){padButton.hidden=true}}
 window.addEventListener('gamepadconnected',checkPad);window.addEventListener('gamepaddisconnected',checkPad);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPad()});setInterval(checkPad,2200);checkPad();
 window.addEventListener('pageshow',()=>{progress();checkPad()});
-window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsThisYear:medalProgress()}),closePreview,version:'21.6'};
+window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsThisYear:medalProgress()}),closePreview,version:'21.7'};
 })();
 </script><style>
   #flCinema {
