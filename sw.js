@@ -1,10 +1,10 @@
-/* STUDIOTOMO FUJINOE LAND v21.0. Install beside index.html.
+/* STUDIOTOMO FUJINOE LAND v21.1. Install beside index.html.
  * Retain the offline shell and cache WebP artwork as it is viewed.
  * Movies, partial requests and other sites go straight to the browser.
  */
 'use strict';
 const APP='FUJINOE_LAND';
-const BUILD='studiotomo-fujinoeland-21-0-cinema-20261229';
+const BUILD='studiotomo-fujinoeland-21-1-rides-20261229';
 // Keep the previous cache name so existing users do not lose offline access
 // during a service-worker update or need to redownload an unchanged shell.
 const CACHE='studiotomo-fujinoeland-shell-v1';
@@ -12,7 +12,8 @@ const SHELL=new URL('./index.html',self.registration.scope).href;
 const ROOT=new URL(self.registration.scope).pathname;
 const ART_DIR=ROOT+'fl21/';
 const ART_PREFIX='studiotomo-fujinoeland-webp:'+encodeURIComponent(ROOT)+':';
-const ART_CACHE=ART_PREFIX+BUILD;
+// The same fl21 WebP files are used for this release. Retain offline copies.
+const ART_CACHE=ART_PREFIX+'studiotomo-fujinoeland-21-0-cinema-20261229';
 const isShell=u=>u.origin===self.location.origin&&(u.pathname===ROOT||u.pathname===ROOT+'index.html');
 const isArt=u=>u.origin===self.location.origin&&u.pathname.startsWith(ART_DIR)&&
   /^[A-Za-z0-9_-][A-Za-z0-9_.-]*\.webp$/i.test(u.pathname.slice(ART_DIR.length));
