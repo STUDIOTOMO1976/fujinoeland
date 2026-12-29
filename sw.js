@@ -1,10 +1,10 @@
-/* STUDIOTOMO FUJINOE LAND v21.1. Install beside index.html.
+/* STUDIOTOMO FUJINOE LAND v21.2. Install beside index.html.
  * Retain the offline shell and cache WebP artwork as it is viewed.
  * Movies, partial requests and other sites go straight to the browser.
  */
 'use strict';
 const APP='FUJINOE_LAND';
-const BUILD='studiotomo-fujinoeland-21-1-rides-20261229';
+const BUILD='studiotomo-fujinoeland-21-2-movies-20261229';
 // Keep the previous cache name so existing users do not lose offline access
 // during a service-worker update or need to redownload an unchanged shell.
 const CACHE='studiotomo-fujinoeland-shell-v1';
@@ -179,7 +179,7 @@ self.addEventListener('activate',event=>{
       const {shell}=await readCached();
       if(await readBuild(shell)!==BUILD)return;
       for(const name of await caches.keys()){
-        if(!name.startsWith(ART_PREFIX))continue;
+        if(!name.startsWith(ART_PREFIX)||name===ART_CACHE)continue;
         const prior=rank(name.slice(ART_PREFIX.length));
         if(prior>=0&&prior<rank(BUILD))await caches.delete(name);
       }
