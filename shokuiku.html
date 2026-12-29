@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1">
+<title>学校で使える食育教材｜ふじのえランド・株式会社藤江</title>
+<meta name="description" content="給食の時間の5分から、45分の授業まで。小学校の学年と時間で選べる6つの食育教材。問いかけを教室に映したり、準備物と進め方を印刷したりできます。">
+<style>
+:root{--ink:#193e56;--muted:#475f69;--paper:#fffaf1;--line:#d6e1dc;--accent:#a04518;--jade:#14665e;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;color:var(--ink);font:16px/1.72 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%;font-feature-settings:"palt" 0}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ol,figure,blockquote{margin:0}
+body{background:radial-gradient(#b6905d10 .8px,transparent 1px) 0 0/9px 9px;overflow-wrap:anywhere;line-break:strict}
+a,button,select{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button,select,a{min-height:44px}
+button{border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #b9470c;outline-offset:3px}
+a{text-underline-offset:.23em;text-decoration-thickness:1px}
+button:disabled{opacity:.47;cursor:default}
+[hidden]{display:none!important}
+svg{height:1.28em;width:1.28em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.top{background:#fffef9;border-bottom:1px solid #d1e3e4}
+.top nav,.bottom{min-height:60px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.back,.plain,.source,.jot,.pill,.toggle,.label,.print-btn{display:inline-flex;align-items:center;justify-content:center;gap:.42em;font-weight:700}
+.back,.plain,.print-btn{font-size:.94rem;text-decoration:none}
+.skip{position:fixed;top:-120px;left:16px;z-index:4;padding:10px 18px;background:white}
+.skip:focus{top:10px}
+.hero{background:radial-gradient(ellipse 48% 45% at 105% 103%,#c0e2cf 0 84%,transparent 85%),radial-gradient(ellipse 45% 35% at 76% 110%,#d5ead0 0 88%,transparent 89%),linear-gradient(110deg,#fff4d9 0%,#fff9e9 37%,#e4f5f1 65%,#d1edf6 100%);border-bottom:1px solid #d5e4d6;overflow:hidden}
+.intro{min-height:232px;position:relative;isolation:isolate;display:flex;align-items:center;padding:30px 0 33px}
+.headcopy{width:78%;z-index:1}
+.kicker{color:var(--accent);font-size:.86rem;font-weight:800;letter-spacing:.13em;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:26px;height:3px;border-radius:3px;background:#ce5b24}
+h1{font:700 clamp(2.3rem,4.4vw,3.65rem)/1.35 var(--serif);letter-spacing:.045em;margin:.14em 0 .26em}
+h1 span{white-space:nowrap;background:linear-gradient(transparent 76%,#ffd17f 76% 92%,transparent 92%)}
+.lead{font-size:clamp(.95rem,1.55vw,1.08rem);font-weight:600;line-height:1.85}
+.hero img{display:block;position:absolute;width:min(23%,225px);height:auto;bottom:2%;right:3%;filter:drop-shadow(0 7px 6px #393f521a)}
+.cloud{position:absolute;right:21%;top:19%;width:78px;height:22px;border-radius:100px;background:#ffffffb8;z-index:-1}
+.cloud:before,.cloud:after{background:#fff;content:"";border-radius:50%;position:absolute;width:29px;height:29px;left:12px;bottom:3px}
+.cloud:after{width:36px;height:36px;left:30px}
+.cloud.right{right:-4%;top:45%;transform:scale(.72)}
+.selectors{display:flex;align-items:end;gap:clamp(10px,2vw,24px);margin:25px 0 16px}
+label{font-weight:700;font-size:.87rem;display:grid;gap:5px;min-width:0;flex:0 1 224px}
+select{display:block;min-width:0;width:100%;height:48px;background:#fff;border:1px solid #92abae;border-radius:12px;font-size:1rem;line-height:1.3;padding:.42em .75em;appearance:auto}
+.plain{text-decoration:underline;text-underline-offset:4px}
+.result{margin-left:auto;display:flex;align-items:center;gap:18px;min-height:46px}
+.result h2{font-size:1rem;font-weight:600;letter-spacing:.05em}
+#count{font:700 1.65rem Georgia,serif;margin-inline:.23em;color:var(--accent)}
+.print-btn{border:1px solid #527784;border-radius:30px;padding:6px 16px;background:#fff}
+.hint{font-size:.9rem;color:var(--muted);margin:0 0 17px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.card{--wash:#ebf6f0;--strong:#17635b;--edge:#a4d0b9;position:relative;background:#fffefa;border:1px solid #dbcdb3;border-radius:19px;box-shadow:0 4px 0 -1px #f8f3e6,0 5px 0 -1px #e0d8c6,0 10px 22px #4c3d1c09;scroll-margin-top:18px}
+.card[data-grade="1"]{--wash:#fff0d8;--strong:#95401c;--edge:#f0bb78}
+.card[data-grade="3"]{--wash:#e5f2fa;--strong:#19547b;--edge:#9cc7dc}
+.card:target{outline:2px solid var(--strong);outline-offset:2px}
+.band{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--wash);color:var(--strong);padding:14px 18px 12px;border-radius:18px 18px 0 0;border-bottom:1px dashed var(--edge)}
+.number{margin-right:auto;font:italic 700 1.4rem/1.3 Georgia,serif;letter-spacing:.04em}
+.label{font-size:.95rem;line-height:1.5}
+.label+.label{border-left:1px solid var(--edge);padding-left:12px}
+.core{padding:17px 19px 0}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) 89px;align-items:center;gap:11px}
+.cover img{display:block;width:100%;height:117px;object-fit:contain}
+.topic{font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--strong);margin-bottom:5px}
+h3{font:700 clamp(1.23rem,1.6vw,1.5rem)/1.55 var(--serif);letter-spacing:.025em;text-wrap:balance}
+.cover h3 span{display:inline-block}
+#board[data-grade="1"] #slide{word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){#slide{word-break:auto-phrase}}
+.aim{margin:9px 0 14px;line-height:1.7;min-height:5.1em;font-size:.98rem}
+.source{width:100%;justify-content:space-between;text-decoration:none;gap:6px;border-top:1px solid var(--line);min-height:51px;line-height:1.42;font-size:.95rem}
+.source svg{color:var(--strong);flex:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 17px 17px;align-items:center}
+.pill,.toggle{border:1px solid var(--ink);border-radius:12px;font-size:.96rem;line-height:1.45;text-align:center;min-height:48px;padding:8px 5px}
+.pill{background:var(--ink);color:#fff}
+
+.toggle{list-style:none;background:#fff;grid-row:1;grid-column:1}
+
+.toggle svg{transition:transform .2s}
+.toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.toggle[aria-expanded=true]{background:var(--wash)}
+.show{grid-row:1;grid-column:2}
+.guide{grid-column:1/-1;min-width:0;line-height:1.75;padding:7px 1px 0}
+.guide h4{margin:14px 0 4px;color:var(--strong);font-size:.9rem}
+.guide h4:first-of-type{margin-top:3px}
+.guide ol{list-style:none;padding:0;margin:4px 0}
+.guide li{display:grid;grid-template-columns:3.1em 1fr;gap:8px;padding-block:9px;border-top:1px dashed var(--line)}
+.guide li b{color:var(--strong);white-space:nowrap}
+.guide blockquote{padding:11px 13px;background:var(--wash);border-left:3px solid var(--edge);border-radius:0 10px 10px 0;font-weight:700}
+.jot{font-size:.9rem;padding:6px 10px;border:1px solid #8aa4ae;border-radius:10px;background:#fff;margin-top:14px}
+.tools{display:flex;flex-wrap:wrap;gap:9px}
+.notes{border-top:1px solid #d5d5c2;border-bottom:1px solid #d5d5c2;margin-top:34px;padding:22px 0}
+.notes h2{font:700 1.38rem/1.6 var(--serif);margin-bottom:8px}
+.notes p{font-size:.95rem}
+.notes p+p{margin-top:6px}
+.bottom{min-height:88px;flex-wrap:wrap;padding:17px 0 max(17px,env(safe-area-inset-bottom))}
+.bottom small{font-size:.78rem;color:var(--muted)}
+#board{position:fixed;inset:0;border:0;width:100%;height:100%;max-width:none;max-height:none;height:100dvh;background:#fefaf0;color:var(--ink);padding:max(14px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(4vw,env(safe-area-inset-left));margin:0;overflow-y:auto}
+#board:not([open]){display:none}
+#board[open]{display:flex;flex-direction:column;gap:10px}
+#board::backdrop{background:var(--ink)}
+body:has(#board[open]){overflow:hidden}
+.boardrow{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.screen{flex:1;display:grid;grid-template-columns:25% 1fr;gap:5vw;align-items:center;max-width:1600px;width:100%;margin:auto;padding:18px 0}
+.screen img{width:100%;height:auto;max-height:57vh;object-fit:contain}
+#slide{font:bold clamp(1.65rem,min(4.3vw,7vh),5rem)/1.65 "Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em;text-wrap:balance}
+#phase{font-weight:bold;font-size:clamp(1rem,2.25vw,2rem);color:var(--accent);margin:0 0 .58em;display:block}
+#board .pill,#board .print-btn{min-width:104px;padding:8px 17px}
+#board-title{font:700 clamp(1rem,1.6vw,1.35rem)/1.5 var(--serif);flex:1}
+#copies{display:none}
+@media (hover:hover){.pill:hover{background:#315f76}.back:hover,.source:hover,.plain:hover{color:var(--accent)}.print-btn:hover,.jot:hover,.toggle:hover{background:#f9f0d9}}
+@media(max-width:1010px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.result{gap:12px}.selectors{gap:13px}label{flex-basis:185px}.cloud{top:20%}}
+@media(max-width:780px){.intro{min-height:205px}.hero img{right:0;width:25%;bottom:9%}.cloud{right:20%;top:17%;transform:scale(.75)}.lead{font-size:.92rem}.selectors{display:grid;grid-template-columns:1fr 1fr auto;gap:9px 12px;margin:20px 0 10px}.result{grid-column:1/-1;width:100%;justify-content:space-between}.hint{font-size:.86rem}.shelf{gap:18px}.cover{grid-template-columns:minmax(0,1fr) 75px}.core{padding:14px 15px 0}.actions{padding:0 13px 14px}.pill,.toggle{font-size:.9rem}}
+@media(max-width:660px){.shelf{grid-template-columns:minmax(0,1fr)}.wrap{width:min(92%,510px)}.top nav{min-height:52px}.intro{min-height:0;padding:21px 0 19px}.headcopy{width:100%}h1{font-size:clamp(1.72rem,7.4vw,2.3rem);line-height:1.33;letter-spacing:.025em;margin:7px 0 10px}h1 span{display:table}.kicker{font-size:.76rem;letter-spacing:.05em;gap:7px}.kicker:before{width:19px}.lead{line-height:1.65;font-size:.89rem}.hero img{width:33%;max-height:128px;top:11px;right:2px;object-fit:contain}.cloud{right:29%;top:19%}.cloud.right{display:none}.back,.plain{font-size:.86rem}.selectors{gap:8px;margin-top:16px}.result h2{font-size:.92rem}.result .print-btn{font-size:.85rem;padding-inline:12px}.cover{grid-template-columns:minmax(0,1fr) 92px}.cover img{height:103px}.aim{min-height:0;margin-top:8px}.core{padding:14px 17px 0}.actions{padding:0 16px 16px}.pill,.toggle{font-size:.95rem}.notes{margin-top:26px}.bottom{display:block}.bottom small{display:block}.screen{grid-template-columns:1fr;gap:14px;text-align:center;align-content:center}.screen img{width:auto;max-width:100%;height:26vh;margin:auto}.boardrow{font-size:.9rem}.screen #slide{font-size:clamp(1.45rem,6.2vw,2rem)}#board .pill,#board .print-btn{min-width:90px;padding-inline:12px}}
+@media(max-width:385px){.selectors{column-gap:5px}.selectors select{padding-inline:5px}.plain{font-size:.8rem}.kicker{font-size:.7rem}.lead{font-size:.81rem}.hero img{top:21px;width:31%;right:0;max-height:103px}.cover{grid-template-columns:minmax(0,1fr) 75px}.pill,.toggle{font-size:.85rem}.actions{padding-inline:12px;gap:6px}.core{padding-inline:13px}.label{font-size:.89rem}.band{padding-inline:14px}.show svg{width:1.1em}.back{font-size:.8rem}}
+@media(max-height:510px) and (orientation:landscape){.screen{grid-template-columns:19% 1fr;text-align:left;padding:3px 0;gap:4vw}.screen img{height:45vh}.screen #slide{font-size:clamp(1.32rem,3.8vw,2rem)}#phase{margin-bottom:.26em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:17mm}
+@media print{
+ :root{background:#fff}
+ body{background:#fff;color:#111;font:11pt/1.6 "Yu Gothic","Noto Sans CJK JP",sans-serif}
+ body>*:not(#copies){display:none!important}
+ #copies{display:block}
+ .sheet{break-before:page;page-break-before:always}
+ .sheet:first-child{break-before:auto;page-break-before:auto}
+ .sheet img{float:right;display:block;width:29mm;height:35mm;object-fit:contain;margin:3mm 0 1mm 5mm}
+ .sheet blockquote{clear:both}
+ .sheet h2{font:700 21pt/1.35 var(--serif);margin:3mm 0}
+ .sheet h3{font:bold 12pt/1.4 sans-serif;margin:3.5mm 0 1mm}
+ .sheet .meta{padding-bottom:2mm;border-bottom:1pt solid #333;font-weight:bold}
+ .sheet ol{padding-inline-start:5mm}
+ .sheet li{padding-block:1mm}
+ .sheet blockquote{border:1pt solid #777;padding:2mm 3mm}
+ .sheet footer{font-size:9pt;line-height:1.45;margin-top:6mm;padding-top:2mm;border-top:1px solid #777}
+ .sheet footer a{color:#111}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H4v15h15v-6"/></symbol>
+<symbol id="display" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h.5"/></symbol>
+</defs></svg>
+<a class="skip" href="#choose">教材を選ぶ</a>
+<header class="top">
+<nav class="wrap" aria-label="ページ内の案内">
+<a class="back" href="./index.html#park"><svg aria-hidden="true"><use href="#back"/></svg>ふじのえランドに戻る</a>
+<a class="plain" href="#before">授業の準備</a>
+</nav>
+</header>
+<main>
+<div class="hero"><div class="wrap intro">
+<div class="headcopy"><p class="kicker">小学校の先生へ</p>
+<h1>学校で使える<span>食育教材</span></h1>
+<p class="lead">給食の時間の5分から、45分の授業まで。<br>問いかけをそのまま教室に映せます。</p></div>
+<i aria-hidden="true" class="cloud"></i><i aria-hidden="true" class="cloud right"></i>
+<img src="./fl21/crew-13.webp" width="779" height="780" alt="" fetchpriority="high">
+</div></div>
+<div class="wrap">
+<noscript><p>授業案の一覧と投影にはJavaScriptを使用します。教材は次のリンクからも開けます。</p>
+<p><a href="https://studiotomo1976.github.io/FQ/">給食クイズ</a>　<a href="https://studiotomo1976.github.io/FKH/">給食室のひみつ</a>　<a href="https://studiotomo1976.github.io/FMA/">学校給食レシピ</a>　<a href="https://studiotomo1976.github.io/FM/">給食ミュージアム</a>　<a href="https://www.fujinoe.com/works/syokuiku.html">藤江の食育活動</a>　<a href="https://www.fujinoe.com/works.html">給食室の一日</a></p></noscript>
+<section aria-label="食育教材を選ぶ" id="choose" hidden>
+<div class="selectors">
+<label>対象学年<select id="grade"><option value="0">全学年</option><option value="1">小学1・2年</option><option value="3">小学3・4年</option><option value="5">小学5・6年</option></select></label>
+<label>所要時間の目安<select id="time"><option value="0">すべて</option><option value="5">5分以内</option><option value="10">10分以内</option><option value="15">15分以内</option><option value="45">45分授業</option></select></label>
+<button class="plain" id="reset">リセット</button>
+<div class="result"><h2 aria-live="polite">授業案<span id="count">6</span>件</h2>
+<button class="print-btn" id="print"><svg aria-hidden="true"><use href="#paper"/></svg>表示中の授業案を印刷</button></div>
+</div>
+<p class="hint">時間は準備を除いた目安です。「教室に映す」で、問い・ヒント・振り返りの3枚を表示します。</p>
+<p hidden id="empty">この条件の授業案はありません。<button class="plain" id="clear">すべて表示する</button></p>
+<div class="shelf" id="lessons"></div>
+</section>
+<section class="notes" id="before">
+<h2>授業の準備</h2>
+<p><strong>教室で使うとき</strong>　先生の端末を教室の画面につなぎ、「教室に映す」を選びます。左右の矢印キーでもページをめくれます。子どもの名前やアカウントの入力は不要です。</p>
+<p><strong>関連教材を使うとき</strong>　矢印付きのリンクは別タブで開きます。授業前に、学校の回線で表示と音量をご確認ください。つながりにくいときは、印刷した授業案の問いかけで進められます。</p>
+<p><strong>印刷するとき</strong>　絞り込んだ授業案をまとめて印刷できます。1件だけなら「授業案を見る」から選べます。用紙はA4縦がおすすめです。</p>
+</section>
+</div>
+</main>
+<footer class="wrap bottom"><a class="back" href="./index.html#park"><svg aria-hidden="true"><use href="#back"/></svg>ふじのえランドに戻る</a><small>株式会社藤江　© FUJINOE / STUDIOTOMO</small></footer>
+<dialog id="board" aria-labelledby="board-title">
+<div class="boardrow"><p id="board-title"></p><button id="close" class="print-btn" autofocus>閉じる ×</button></div>
+<div class="screen">
+<img id="art" alt="">
+<div aria-live="polite" aria-atomic="true"><span id="phase"></span><p id="slide"></p></div></div>
+<div class="boardrow"><button class="print-btn" id="prev">← まえへ</button><span id="page"></span><button class="pill" id="next">つぎへ →</button></div>
+</dialog>
+<div id="copies"></div>
+<script>
+'use strict';
+const lessons=[
+{key:'fruit',grade:1,art:5,alt:'いちごやキウイ、ぶどうなどが入った器を持つしろっぷ',topic:'色と形の観察',parts:['くだもの、', 'なあに？'],look:'色や形の言葉を使い、相手が想像できるように伝えている。',aim:'果物の色や形をよく見て、名前を言わずに特徴を伝える練習をします。',
+link:'給食クイズ',url:'https://studiotomo1976.github.io/FQ/',prep:'投影用の絵。画面がない場合は、黒板にいちご、ぶどう、みかんの絵を描きます。',
+slides:['うつわの くだものを ひとつ えらんでね。 なまえを いわずに つたえられるかな？','たとえば「あかくて、 つぶつぶが あって、 みどりの へたが ついているよ」。','どの ことばで、 なんの くだものか わかったかな？'],
+steps:[[1,'絵をよく見て、器に入っている果物を一つ心の中で選びます。'],[3,'先生が例を読み、答えのいちごを指さします。次は隣の人と出題役と答える役を交代します。'],[1,'答えの手がかりになった言葉を出し合います。']],
+tip:'余裕があれば、給食クイズの「こども」コースで一問だけ読み上げ、選んだ理由を聞きます。'},
+{key:'ingredients',grade:3,art:4,alt:'チーズや輪切りの緑の野菜がのったピザトーストを持つふーぴょん',topic:'料理と材料',parts:['絵から', '材料を', '当てよう'],look:'「見たこと」「予想」「材料表で確かめたこと」を区別している。',aim:'絵から予想した材料と、材料表で確かめたことを分けて説明します。',
+link:'学校給食レシピ',url:'https://studiotomo1976.github.io/FMA/',prep:'「レシピを見る」から料理を一品選びます。絵と材料表を使います。紙の献立表でも進められます。',
+slides:['このトーストには、何がのっているかな？　絵のどこを見て、そう思ったの？','色や形は手がかりになるね。ほかの料理でも、見えたものと材料表をくらべよう。','絵だけではわからなかった材料はあったかな？　何を見てわかったのかな？'],
+steps:[[1,'トーストの絵を見せ、緑色の輪など、予想のもとになった形や色を聞きます。'],[3,'別の一品をレシピで見せ、使っていそうな材料を予想します。次に材料表を見て確かめます。'],[1,'「絵から予想したのは○○。材料表でわかったのは△△」とペアで話します。']],
+tip:'「レシピを見る」では料理名や食材で検索できます。最初のトーストの絵は観察用です。実際の使用食材は学校の資料で確かめます。'},
+{key:'people',grade:5,art:1,alt:'カレーライスやサラダ、牛乳などの給食を運ぶふーぴょん',topic:'給食を支える仕事',parts:['一皿の', '向こうに', 'いる人'],look:'二つの仕事を挙げ、一方がもう一方をどう支えるか話している。',aim:'給食に関わる人と仕事の順序をたどり、役割がどうつながるかを考えます。',
+link:'給食室の一日',url:'https://www.fujinoe.com/works.html',prep:'黒板に「育てる・運ぶ・調理する・配る」と書きます。今日の献立に置き換えても使えます。',
+slides:['このカレーに入るにんじんが、畑から教室へ届くまで、どんな人が関わるだろう？','たとえば、育てる人、運ぶ人、調理する人。次の人に何を渡しているのかな？','「○○さんが、△△してくれるから、□□できる」。一人選んで、続きの言葉を考えよう。'],
+steps:[[1,'一つの食材に注目し、関わる人を挙げます。'],[3,'二人で一つずつ役割を選び、仕事がどうつながるかを説明します。'],[1,'二つの仕事をつなぐ一文を発表します。']],
+tip:'「給食室の一日」の学校給食の写真で、調理の前後にもどんな仕事があるかを探せます。'},
+{key:'peel',grade:1,art:2,alt:'みかんを両手で持つふーぴょん',topic:'食材にふれる',parts:['かわの なかは ', 'どんなかたち？'],look:'形や並び方の違いを、言葉や絵、手の動きのいずれかで表している。',aim:'みかんととうもろこしを比べ、皮の内側の形や並び方の違いに気づきます。',
+link:'藤江の食育活動',url:'https://www.fujinoe.com/works/syokuiku.html',prep:'紙と鉛筆。食育活動のとうもろこしの皮むき写真を開くか、黒板につぶの並びを描きます。実物は不要です。',
+slides:['みかんの かわを むいたら、なかは どんな かたちかな？ えに かいてみよう。','みかんは ふさが あつまっているね。 とうもろこしは、 つぶが どんなふうに ならんでいるかな？','おなじ ところと、ちがう ところを ひとつずつ おしえてね。'],
+steps:[[2,'みかんの中を想像し、絵や手の動きで表します。'],[5,'とうもろこしの皮むき写真や黒板の絵を見せます。ふさやつぶの形、つき方を比べます。'],[3,'「どちらも皮がある」「つぶが列になっている」など、見つけたことを紹介します。']],
+tip:'見たことがない子には先生が図を描いて見せ、一緒に観察します。絵の上手さは問いません。'},
+{key:'kitchen',grade:3,art:6,alt:'揚げパンを持つぴよっちゅ',topic:'給食室の見学',parts:['給食室の', '部屋を探検'],look:'部屋の名前と、そこで何をどうするかを結びつけている。',aim:'食材を洗う部屋、調理室、食器を洗う部屋の役割を説明します。',
+link:'給食室のひみつ',url:'https://studiotomo1976.github.io/FKH/',prep:'「給食室のひみつ」を探検開始まで進めます。紙の場合は「下処理室・調理室・洗浄室」を黒板に書きます。',
+slides:['あげパンができるまでと、食べ終わったあと。給食室では、どんな仕事があるかな？','野菜を洗うのも、食器を洗うのも「洗う」仕事だね。給食室の地図で、それぞれの場所をさがそう。','見つけた部屋を一つ選んで、何をする場所か、１年生にわかる言葉で話そう。'],
+steps:[[3,'調理の前と後を分けて、思いつく仕事を黒板に書きます。'],[8,'探検画面の「へやの区分」で、下処理室・調理室・洗浄室を探します。「何を」「どうする」の二つを部屋ごとに書きます。'],[4,'ペアで一部屋ずつ紹介し、部屋を分けるとどんなよいことがあるか話し合います。']],
+tip:'地図は給食室の一例です。自分の学校との違いは、栄養教諭や学校栄養職員に聞きたいこととして残します。'},
+{key:'letter',grade:5,art:3,alt:'ふちにひだのある半月形の料理を持つふーぴょん',topic:'食の情報を伝える',parts:['１年生に贈る', '給食だより'],look:'献立表で確かめた内容を、自分の言葉で１年生に伝えている。',aim:'献立表で確かめたことを、低学年に伝わる短い文章と絵にまとめます。',
+link:'給食ミュージアム',url:'https://studiotomo1976.github.io/FM/',prep:'学校の献立表、紙、筆記用具。給食ミュージアムの「イラスト素材」を開き、絵を一つ選んでおきます。',
+slides:['料理の絵を見て、１年生ならどんなことを知りたくなるかな？','「どんな形？」「何が入っている？」から一つ選ぼう。献立表で確かめたことを、短い言葉と絵で伝えよう。','読む人に伝わったことは何だろう？　友達の感想を聞いて、一か所だけ書き直そう。'],
+steps:[[5,'料理の絵を見せ、１年生が聞きたくなりそうなことを集めます。'],[10,'学校の献立表から一品選び、確かめられた事実と自分の感想を分けてメモします。'],[20,'見出し、短い文二つ、自分で描いた絵一つを紙にまとめます。難しい漢字はひらがなにします。'],[10,'ペアで読み合い、伝わったことを返します。一か所推敲してから紹介します。']],
+tip:'イラストはゲームを進めずに閲覧できます。印刷物に公式イラストを使う場合は、素材集の「利用規定」をご確認ください。'}
+];
+lessons.forEach(l=>{l.title=l.parts.join('')});
+const $=id=>document.getElementById(id), icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const duration=l=>l.steps.reduce((t,s)=>t+s[0],0);
+const grade=l=>'小学'+l.grade+'・'+(l.grade+1)+'年';
+const imagePath=l=>'./fl21/prize-'+l.art+'.webp';
+const flow=l=>'<ol>'+l.steps.map(([min,task])=>'<li><b>'+min+'分</b> <span>'+task+'</span></li>').join('')+'</ol>';
+const permalink=l=>'https://studiotomo1976.github.io/fujinoeland/shokuiku.html#'+l.key;
+const cardTitle=l=>l.parts.map(p=>'<span>'+p+'</span>').join('');
+const phases=['かんがえよう','ヒント','ふりかえろう'];
+function card(l,i){
+ const id=l.key;
+ return '<article class="card" data-grade="'+l.grade+'" id="'+id+'" aria-labelledby="'+id+'-title">'+
+ '<div class="band"><span class="number">0'+(i+1)+'</span><span class="label">'+grade(l)+'</span><span class="label">'+icon('clock')+'約'+duration(l)+'分</span></div>'+
+ '<div class="core"><div class="cover"><div><p class="topic">'+l.topic+'</p><h3 id="'+id+'-title">'+cardTitle(l)+'</h3></div>'+
+ '<img src="'+imagePath(l)+'" alt="'+l.alt+'" width="89" height="117" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div>'+
+ '<p class="aim">'+l.aim+'</p><a class="source" href="'+l.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+l.link+'を別タブで開く">'+l.link+'を開く'+icon('external')+'</a></div>'+
+ '<div class="actions"><button class="toggle" aria-controls="guide-'+id+'" aria-expanded="false"><span>授業案を見る</span>'+icon('open')+'</button>'+
+ '<button class="pill show" aria-haspopup="dialog" aria-label="'+l.title+'を教室に映す">'+icon('display')+'教室に映す</button>'+
+ '<div class="guide" id="guide-'+id+'" hidden><h4>準備するもの</h4><p>'+l.prep+'</p><h4>最初の問いかけ</h4><blockquote>'+l.slides[0]+'</blockquote>'+
+ '<h4>授業の流れ</h4>'+flow(l)+'<h4>振り返り</h4><blockquote>'+l.slides[2]+'</blockquote><h4>見取りのポイント</h4><p>'+l.look+'</p><h4>先生へのヒント</h4><p>'+l.tip+'</p>'+
+ '<div class="tools"><button class="jot one">'+icon('paper')+'この授業案を印刷</button><a class="jot share" href="#'+id+'" aria-live="polite">この授業案のリンク</a></div></div></div></article>';
+}
+function sheet(l){
+ return '<section class="sheet"><p class="meta">ふじのえランド　学校で使える食育教材　／　'+grade(l)+'　約'+duration(l)+'分</p>'+
+ '<img src="'+imagePath(l)+'" alt="'+l.alt+'"><h2>'+l.title+'</h2><p>'+l.aim+'</p><h3>準備するもの</h3><p>'+l.prep+'</p>'+
+ '<h3>問いかけ</h3><blockquote>'+l.slides[0]+'</blockquote><h3>授業の流れ</h3>'+flow(l)+
+ '<h3>考えるヒント</h3><p>'+l.slides[1]+'</p><h3>振り返り</h3><blockquote>'+l.slides[2]+'</blockquote>'+
+ '<h3>見取りのポイント</h3><p>'+l.look+'</p><h3>先生へのヒント</h3><p>'+l.tip+'</p><footer>関連教材　'+l.link+'　<a href="'+l.url+'">'+l.url+'</a><br>授業案と投影用の絵　<a href="'+permalink(l)+'">'+permalink(l)+'</a><br>株式会社藤江　© FUJINOE / STUDIOTOMO</footer></section>';
+}
+$('lessons').innerHTML=lessons.map(card).join('');
+const cards=lessons.map(l=>$(l.key));
+let chosen=lessons, single=null;
+function filter(){
+ const g=Number($('grade').value),t=Number($('time').value);
+ chosen=lessons.filter((l,i)=>{
+  const match=(!g||g===l.grade)&&(!t||(t===45?duration(l)===t:duration(l)<=t));
+  cards[i].hidden=!match;return match;
+ });
+ $('count').textContent=chosen.length;
+ $('empty').hidden=!!chosen.length;
+ $('print').disabled=!chosen.length;
+ $('copies').innerHTML=chosen.map(sheet).join('');
+}
+function reset(){ $('time').value=$('grade').value='0';filter(); }
+function printCopy(l){
+ single=l;
+ $('copies').innerHTML=(l?[l]:chosen).map(sheet).join('');
+ window.print();
+}
+window.addEventListener('beforeprint',()=>{
+ $('copies').innerHTML=(single?[single]:chosen).map(sheet).join('');
+});
+window.addEventListener('afterprint',()=>{single=null;$('copies').innerHTML=chosen.map(sheet).join('')});
+$('grade').onchange=$('time').onchange=filter;
+$('reset').onclick=reset;
+$('clear').onclick=()=>{reset();$('grade').focus()};
+$('print').onclick=()=>printCopy(null);
+const board=$('board');
+let current=lessons[0], slide=0, opener;
+function paint(n){
+ slide=Math.min(2,Math.max(0,n));
+ $('phase').textContent=phases[slide];$('slide').textContent=current.slides[slide];
+ $('page').textContent=(slide+1)+' / 3';
+ $('prev').disabled=slide===0;
+ $('next').textContent=slide===2?'おわる':'つぎへ →';
+ board.scrollTop=0;
+}
+function project(l,btn){
+ current=l;opener=btn;board.setAttribute('data-grade',String(l.grade));
+ $('board-title').textContent=l.grade===1?'きゅうしょくの じかん':l.title;
+ $('art').src=imagePath(l);$('art').alt=l.alt;
+ paint(0);
+ if(typeof board.showModal==='function') board.showModal();
+ else{board.setAttribute('open','');$('close').focus()}
+}
+function stop(){
+ if(typeof board.close==='function')board.close();else board.removeAttribute('open');
+ if(opener)opener.focus({preventScroll:true});
+}
+$('prev').onclick=()=>paint(slide-1);
+$('next').onclick=()=>slide===2?stop():paint(slide+1);
+$('close').onclick=stop;
+board.addEventListener('keydown',event=>{
+ if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();paint(slide+(event.key==='ArrowRight'?1:-1))}
+ if(event.key==='Escape'){event.preventDefault();stop()}
+});
+function expand(el,open){
+ const btn=el.querySelector('.toggle');
+ btn.setAttribute('aria-expanded',String(open));
+ btn.querySelector('span').textContent=open?'授業案を閉じる':'授業案を見る';
+ el.querySelector('.guide').hidden=!open;
+}
+cards.forEach((el,i)=>{
+ const l=lessons[i],btn=el.querySelector('.show');
+ el.querySelector('.toggle').onclick=()=>expand(el,el.querySelector('.guide').hidden);
+ btn.onclick=()=>project(l,btn);
+ el.querySelector('.one').onclick=()=>printCopy(l);
+ const share=el.querySelector('.share');
+ if(typeof navigator!=='undefined' && navigator.clipboard && navigator.clipboard.writeText){
+  share.textContent='URLをコピー';
+  share.onclick=async event=>{
+   event.preventDefault();
+   try{await navigator.clipboard.writeText(permalink(l));share.textContent='コピーしました';setTimeout(()=>{share.textContent='URLをコピー'},2400)}
+   catch{share.onclick=null;share.textContent='この授業案のリンク';location.hash=l.key}
+  }
+ }
+});
+function restore(){
+ const el=cards.find(card=>card.id===location.hash.slice(1));
+ if(!el)return;
+ if(el.hidden)reset();
+ expand(el,true);
+ requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+}
+$('choose').hidden=false;filter();restore();
+window.addEventListener('hashchange',restore);
+</script>
+</body></html>
