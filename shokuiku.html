@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fffaf1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/webp" href="./fl21/crew-13.webp">
 <title>学校で使える食育教材｜ふじのえランド・株式会社藤江</title>
-<meta name="description" content="小学校1〜6年生向けの食育教材。給食前の5分から45分の授業まで、教室で映せる図と発問、先生用指導案・児童用ワークシートのPDFを学年と時間から選べます。">
+<meta name="description" content="ふじのえランドで遊びながら学べる食育教材。給食室の探検、食中毒予防アドベンチャー、ゲームのカードや給食室の一日の動画を、教室で使えます。小学校向けの授業案・ワークシート付き。">
 <style>
 :root{--ink:#193e56;--muted:#475f69;--paper:#fffaf1;--line:#d6e1dc;--accent:#a04518;--jade:#14665e;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;color:var(--ink);font:16px/1.72 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%;font-feature-settings:"palt" 0}
 *{box-sizing:border-box}
@@ -26,19 +27,6 @@ svg{height:1.28em;width:1.28em;stroke:currentColor;stroke-width:1.8;stroke-linec
 .back,.plain,.print-btn{font-size:.94rem;text-decoration:none}
 .skip{position:fixed;top:-120px;left:16px;z-index:4;padding:10px 18px;background:white}
 .skip:focus{top:10px}
-.hero{background:radial-gradient(ellipse 48% 45% at 105% 103%,#c0e2cf 0 84%,transparent 85%),radial-gradient(ellipse 45% 35% at 76% 110%,#d5ead0 0 88%,transparent 89%),linear-gradient(110deg,#fff4d9 0%,#fff9e9 37%,#e4f5f1 65%,#d1edf6 100%);border-bottom:1px solid #d5e4d6;overflow:hidden}
-.intro{min-height:232px;position:relative;isolation:isolate;display:flex;align-items:center;padding:30px 0 33px}
-.headcopy{width:78%;z-index:1}
-.kicker{color:var(--accent);font-size:.86rem;font-weight:800;letter-spacing:.13em;display:flex;align-items:center;gap:10px}
-.kicker:before{content:"";width:26px;height:3px;border-radius:3px;background:#ce5b24}
-h1{font:700 clamp(2.3rem,4.4vw,3.65rem)/1.35 var(--serif);letter-spacing:.045em;margin:.14em 0 .26em}
-h1 span{white-space:nowrap;background:linear-gradient(transparent 76%,#ffd17f 76% 92%,transparent 92%)}
-.lead{font-size:clamp(.95rem,1.55vw,1.08rem);font-weight:600;line-height:1.85}
-.hero img{display:block;position:absolute;width:min(23%,225px);height:auto;bottom:2%;right:3%;filter:drop-shadow(0 7px 6px #393f521a)}
-.cloud{position:absolute;right:21%;top:19%;width:78px;height:22px;border-radius:100px;background:#ffffffb8;z-index:-1}
-.cloud:before,.cloud:after{background:#fff;content:"";border-radius:50%;position:absolute;width:29px;height:29px;left:12px;bottom:3px}
-.cloud:after{width:36px;height:36px;left:30px}
-.cloud.right{right:-4%;top:45%;transform:scale(.72)}
 .selectors{display:flex;align-items:end;gap:clamp(10px,2vw,24px);margin:25px 0 16px}
 label{font-weight:700;font-size:.87rem;display:grid;gap:5px;min-width:0;flex:0 1 224px}
 select{display:block;min-width:0;width:100%;height:48px;background:#fff;border:1px solid #92abae;border-radius:12px;font-size:1rem;line-height:1.3;padding:.42em .75em;appearance:auto}
@@ -107,13 +95,13 @@ body:has(#board[open]){overflow:hidden}
 #board-title{font:700 clamp(1rem,1.6vw,1.35rem)/1.5 var(--serif);flex:1}
 #copies{display:none}
 @media (hover:hover){.pill:hover{background:#315f76}.back:hover,.source:hover,.plain:hover{color:var(--accent)}.print-btn:hover,.jot:hover,.toggle:hover{background:#f9f0d9}}
-@media(max-width:1010px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.result{gap:12px}.selectors{gap:13px}label{flex-basis:185px}.cloud{top:20%}}
-@media(max-width:780px){.intro{min-height:205px}.hero img{right:0;width:25%;bottom:9%}.cloud{right:20%;top:17%;transform:scale(.75)}.lead{font-size:.92rem}.selectors{display:grid;grid-template-columns:1fr 1fr auto;gap:9px 12px;margin:20px 0 10px}.result{grid-column:1/-1;width:100%;justify-content:space-between}.hint{font-size:.86rem}.shelf{gap:18px}.cover{grid-template-columns:minmax(0,1fr) 75px}.core{padding:14px 15px 0}.actions{padding:0 13px 14px}.pill,.toggle{font-size:.9rem}}
-@media(max-width:660px){.shelf{grid-template-columns:minmax(0,1fr)}.wrap{width:min(92%,510px)}.top nav{min-height:52px}.intro{min-height:0;padding:21px 0 19px}.headcopy{width:100%}h1{font-size:clamp(1.72rem,7.4vw,2.3rem);line-height:1.33;letter-spacing:.025em;margin:7px 0 10px}h1 span{display:table}.kicker{font-size:.76rem;letter-spacing:.05em;gap:7px}.kicker:before{width:19px}.lead{line-height:1.65;font-size:.89rem}.hero img{width:33%;max-height:128px;top:11px;right:2px;object-fit:contain}.cloud{right:29%;top:19%}.cloud.right{display:none}.back,.plain{font-size:.86rem}.selectors{gap:8px;margin-top:16px}.result h2{font-size:.92rem}.result .print-btn{font-size:.85rem;padding-inline:12px}.cover{grid-template-columns:minmax(0,1fr) 92px}.cover img{height:103px}.aim{min-height:0;margin-top:8px}.core{padding:14px 17px 0}.actions{padding:0 16px 16px}.pill,.toggle{font-size:.95rem}.notes{margin-top:26px}.bottom{display:block}.bottom small{display:block}.screen{grid-template-columns:1fr;gap:14px;text-align:center;align-content:center}.screen img{width:auto;max-width:100%;height:26vh;margin:auto}.boardrow{font-size:.9rem}.screen #slide{font-size:clamp(1.45rem,6.2vw,2rem)}#board .pill,#board .print-btn{min-width:90px;padding-inline:12px}}
-@media(max-width:385px){.selectors{column-gap:5px}.selectors select{padding-inline:5px}.plain{font-size:.8rem}.kicker{font-size:.7rem}.lead{font-size:.81rem}.hero img{top:21px;width:31%;right:0;max-height:103px}.cover{grid-template-columns:minmax(0,1fr) 75px}.pill,.toggle{font-size:.85rem}.actions{padding-inline:12px;gap:6px}.core{padding-inline:13px}.label{font-size:.89rem}.band{padding-inline:14px}.show svg{width:1.1em}.back{font-size:.8rem}}
+@media(max-width:1010px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.result{gap:12px}.selectors{gap:13px}label{flex-basis:185px}}
+@media(max-width:780px){.selectors{display:grid;grid-template-columns:1fr 1fr auto;gap:9px 12px;margin:20px 0 10px}.result{grid-column:1/-1;width:100%;justify-content:space-between}.hint{font-size:.86rem}.shelf{gap:18px}.cover{grid-template-columns:minmax(0,1fr) 75px}.core{padding:14px 15px 0}.actions{padding:0 13px 14px}.pill,.toggle{font-size:.9rem}}
+@media(max-width:660px){.shelf{grid-template-columns:minmax(0,1fr)}.wrap{width:min(92%,510px)}.top nav{min-height:52px}.kicker:before{width:19px}.back,.plain{font-size:.86rem}.selectors{gap:8px;margin-top:16px}.result h2{font-size:.92rem}.result .print-btn{font-size:.85rem;padding-inline:12px}.cover{grid-template-columns:minmax(0,1fr) 92px}.cover img{height:103px}.aim{min-height:0;margin-top:8px}.core{padding:14px 17px 0}.actions{padding:0 16px 16px}.pill,.toggle{font-size:.95rem}.notes{margin-top:26px}.bottom{display:block}.bottom small{display:block}.screen{grid-template-columns:1fr;gap:14px;text-align:center;align-content:center}.screen img{width:auto;max-width:100%;height:26vh;margin:auto}.boardrow{font-size:.9rem}.screen #slide{font-size:clamp(1.45rem,6.2vw,2rem)}#board .pill,#board .print-btn{min-width:90px;padding-inline:12px}}
+@media(max-width:385px){.selectors{column-gap:5px}.selectors select{padding-inline:5px}.plain{font-size:.8rem}.cover{grid-template-columns:minmax(0,1fr) 75px}.pill,.toggle{font-size:.85rem}.actions{padding-inline:12px;gap:6px}.core{padding-inline:13px}.label{font-size:.89rem}.band{padding-inline:14px}.show svg{width:1.1em}.back{font-size:.8rem}}
 @media(max-height:510px) and (orientation:landscape){.screen{grid-template-columns:19% 1fr;text-align:left;padding:3px 0;gap:4vw}.screen img{height:45vh}.screen #slide{font-size:clamp(1.32rem,3.8vw,2rem)}#phase{margin-bottom:.26em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.intro{padding-block:24px}.hero img{bottom:5%;width:min(24%,250px)}
+
 .packs,.pack,.phead,.pfoot,.pdf-link,.pdf-link span,.pair,.figs{display:flex;align-items:center}
 .packs{gap:10px;flex-wrap:wrap;margin-top:16px}
 .pack{padding:6px 14px;border-radius:11px;gap:8px;background:#fffdf6;border:1px solid #c39351;color:#803e16;text-decoration:none;font-size:.94rem;font-weight:700;box-shadow:0 2px 0 #a65d1420}
@@ -161,9 +149,9 @@ mark{color:#763005;background:#ffedab;border-radius:.15em}
 .pairgrid>div+div span{background:#fff7e7;border-color:#dbc088}.pairgrid>div:first-child span{background:#edf7f5}
 #slide{font-size:clamp(1.38rem,min(3.45vw,6.2vh),4.5rem);line-height:1.6}
 #phase{margin-bottom:.5em}
-@media(max-width:950px){.prepare{grid-template-columns:1fr;gap:12px}.hero img{bottom:14%}.duo{grid-template-columns:1fr;gap:0}}
+@media(max-width:950px){.prepare{grid-template-columns:1fr;gap:12px}.duo{grid-template-columns:1fr;gap:0}}
 @media(max-width:660px){
- .hero img{width:32%;max-height:122px;top:10px;bottom:auto}.intro{padding:17px 0}.packs{margin-top:11px;gap:7px}
+ .packs{margin-top:11px;gap:7px}
  .pack{font-size:.88rem;justify-content:center;padding:6px;gap:4px}.packs small{font-size:.75rem}
  .screen{grid-template-columns:1fr;gap:3vh}.screen #slide{font-size:clamp(1.27rem,5.8vw,2.15rem)}
  #visual{font-size:clamp(1rem,min(5vw,2.8vh),1.55rem)}#visual img{width:100%;max-height:29vh}
@@ -172,8 +160,8 @@ mark{color:#763005;background:#ffedab;border-radius:.15em}
  .pfoot button,.phead button{font-size:.88rem;padding:6px 10px;flex-shrink:0}.pbody{padding:14px 16px 18px}
  .poster{padding:.57em .8em}.poster strong{padding-bottom:.24em;margin-bottom:.35em}.tools a{margin-top:5px}
 }
-@media(max-width:470px){.packs{display:grid;grid-template-columns:1fr 1fr}.packs small{grid-column:1/-1}.pack{font-size:clamp(.81rem,3.7vw,.93rem)}.hero img{width:30%;max-height:111px}}
-@media(max-width:385px){.hero img{max-height:98px}.phead{font-size:.82rem}.pfoot button{padding-inline:6px;font-size:.81rem}.pdf-link,.pdf-link span{font-size:.84rem}}
+@media(max-width:470px){.packs{display:grid;grid-template-columns:1fr 1fr}.packs small{grid-column:1/-1}.pack{font-size:clamp(.81rem,3.7vw,.93rem)}}
+@media(max-width:385px){.phead{font-size:.82rem}.pfoot button{padding-inline:6px;font-size:.81rem}.pdf-link,.pdf-link span{font-size:.84rem}}
 @media(max-height:540px) and (orientation:landscape){
  .screen{grid-template-columns:45% minmax(0,1fr);text-align:left;gap:3vw;padding:0}#board{padding:6px 3vw}#board[open]{gap:3px}
  #visual{font-size:clamp(.8rem,min(2.35vw,4.1vh),1.32rem)}.poster{padding:.38em .5em}
@@ -199,11 +187,230 @@ mark{color:#763005;background:#ffedab;border-radius:.15em}
  .sheet .care,.sheet footer{font-size:9pt;line-height:1.45;color:#111;margin:3mm 0 0;padding-top:2mm;border-top:1px solid #777}
  .sheet .care{padding:2mm}
 }
+/* 会社案内と共通の明朝、紺、橙、淡い曲線 */
+:root{--ink:#0c3555;--muted:#425f73;--accent:#b34d18;--jade:#145a72;--line:#d9e3e8;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP","MS PMincho",serif;background:white;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif}
+body{background:#fff}
+:where(section,article,[id]){scroll-margin-top:20px}
+.inner{width:min(1160px,89%);margin:auto}
+.mast{position:relative;background:white;border-bottom:1px solid #15365114;z-index:1}
+.mast .inner,.mast nav,.go,.under,.home-link,.sun,.between,.start,.game{display:flex;align-items:center}
+.mast .inner{width:min(1100px,92%);min-height:76px;gap:clamp(18px,2.4vw,38px);justify-content:space-between}
+.brand{display:flex;align-items:center;margin-right:auto}.brand img{width:174px;height:56px;object-fit:contain}
+.mast nav{gap:clamp(13px,2.4vw,38px);flex-wrap:wrap}
+.mast a,.start,.sun,.game{font-size:.94rem;font-weight:700;text-decoration:none}
+.mast nav a{display:grid;align-items:center;color:#1c242b}
+.home-link,.sun{justify-content:center;gap:13px;color:white;padding:10px 24px;border-radius:50px;min-height:48px;background:var(--ink);width:fit-content;line-height:1.5}
+.home-link{background:linear-gradient(110deg,#d76325,#ec8434);text-shadow:0 1px 2px #94401988}
+.welcome{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(to top,#fff 0%,transparent 18%),linear-gradient(116deg,#fff7ed 0%,#fffdf9 25%,#fcf5ea 51%,#e6f4fa 100%)}
+.hero-text{width:min(1130px,84%);min-height:clamp(475px,43vw,690px);display:flex;align-items:center;padding:60px 0 77px;position:relative;pointer-events:none}
+.hero-text>div{pointer-events:auto}
+.welcome h1{display:flex;align-items:center;gap:15px;margin:0 0 clamp(22px,2.1vw,37px);font:400 clamp(.87rem,1.14vw,1rem)/1.5 var(--serif);letter-spacing:.115em;color:#063359}
+.welcome h1 span,.headline>span{font:400 clamp(1.08rem,1.5vw,1.35rem)/1.4 Georgia,"Times New Roman",serif;color:var(--accent);letter-spacing:.045em;background:none}
+.statement{font:500 clamp(3rem,5.18vw,5.6rem)/1.5 var(--serif);letter-spacing:.082em;width:fit-content;text-align:center}
+.statement span{color:#b44c14}
+.opening{color:#122f48;font:400 clamp(.96rem,1.22vw,1.13rem)/2.02 var(--serif);letter-spacing:.066em;margin:clamp(20px,2.2vw,39px) 0 0}
+.palm{display:none}
+.go{gap:clamp(20px,2.3vw,36px);margin-top:26px}
+.under{display:inline-flex;text-decoration:none;gap:9px;font-size:.94rem;letter-spacing:.02em;font-weight:600;position:relative;line-height:1.6;text-align:left}
+.under:after{content:"";position:absolute;bottom:3px;height:1px;left:0;right:0;background:currentColor;opacity:.44}
+.under svg,.game svg{width:1em;height:1em}
+.sun{background:linear-gradient(114deg,#0b3c60,#165d7e);font-size:1rem;min-height:52px;padding-inline:26px;box-shadow:0 6px 20px #1037561a}
+.sun svg,.start svg{width:1.15em;height:1.15em}
+.scene{position:absolute;inset:0 0 -1px auto;width:min(60%,calc(50% + 148px));overflow:hidden;z-index:-1}
+.scene>img{width:100%;height:100%;display:block;object-fit:cover;object-position:53% 42%;mask-image:linear-gradient(95deg,transparent 3%,#0001 16%,#000b 40%,black 64%);border-bottom-left-radius:34% 27%}
+.scene:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#fff 0,transparent 16%);pointer-events:none}
+.wave{mask-image:linear-gradient(90deg,transparent,#000 25%);position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:2}
+.seal{position:absolute;bottom:4%;right:23%;display:grid;place-items:center;width:clamp(103px,10vw,172px);aspect-ratio:1;isolation:isolate;border-radius:50%;box-shadow:0 5px 25px #63340b13;background:#fffefaec;backdrop-filter:blur(3px)}
+.seal img,.seal svg{position:absolute;width:100%;height:100%;object-fit:contain;stroke:none;fill:#895938;font:600 11px Georgia,serif;letter-spacing:3px;text-anchor:middle}
+.seal img{width:65%;height:65%}
+.headline{text-align:center;margin-bottom:clamp(25px,3vw,48px)}
+.headline>svg{display:block;width:54px;height:49px;color:#bb511e;margin:0 auto 14px}
+.headline>span{display:block;font-size:clamp(1rem,1.4vw,1.3rem)}
+.headline h2{font:500 clamp(1.85rem,3vw,2.85rem)/1.55 var(--serif);letter-spacing:.08em;margin-top:.42em;text-wrap:balance}
+.headline p{font:400 1.03rem/2 var(--serif);letter-spacing:.065em;margin-top:1em}
+.experience,.cinema,.collection,.classes{padding-block:clamp(54px,6.4vw,105px)}
+.experience{padding-top:clamp(34px,4vw,68px)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(21px,3vw,48px)}
+.trio article{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.tile,.movie{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left}
+.tile{flex:1}
+.art,.preview{width:100%;aspect-ratio:1.72;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:32px 11px 32px 11px}
+.tools-art{background:radial-gradient(ellipse at 45% 48%,#f5fdff,#d7edf8)}
+.protect-art{background:radial-gradient(ellipse at 45% 48%,#fffbf6,#ffecd2)}
+.art:not(.photo-art) img{height:84%;width:auto;position:absolute;top:9%;left:24%;transform:rotate(-10deg);filter:drop-shadow(2px 7px 6px #3e240b22);transition:transform .3s}
+.art:not(.photo-art) img+img{left:auto;right:23%;transform:rotate(8deg)}
+.photo-art{background:#e6f2f2}
+.photo-art img,.photos img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;top:0;left:0;object-position:50% 45%}
+.timestamp{position:absolute;left:14px;bottom:14px;background:#fffef5f2;color:#12344e;border-radius:24px;padding:4px 14px;font-size:.8rem;letter-spacing:.06em}
+.ages{display:block;margin:21px 0 7px;color:#a74b1c;font-weight:600;font-size:.89rem;letter-spacing:.055em}
+.trio strong{font:600 clamp(1.16rem,1.69vw,1.52rem)/1.55 var(--serif);letter-spacing:.025em}
+.challenge,.cinema article p{display:block;font-size:.98rem;line-height:1.9;color:#2c4960;margin:10px 0 18px;flex:1}
+.start{width:100%;min-height:49px;padding:10px 19px;justify-content:space-between;border:1px solid #174463;border-radius:40px}
+.game{min-height:46px;line-height:1.5;gap:.53em;font-size:.87rem;margin:6px auto 0;letter-spacing:.015em}
+.note{font-size:.86rem;line-height:1.85;text-align:center;color:var(--muted);margin-top:24px}
+.cinema,.classes{background:radial-gradient(ellipse at 87% 65%,#eaf6fa,transparent 50%),linear-gradient(125deg,#fff7eb,#fffefa 42%,#f6fbfc)}
+.preview{aspect-ratio:16/9;border-radius:18px}
+.preview img{width:100%;height:auto;display:block}
+.preview i,.preview small,.preview>span{position:absolute;right:10px;bottom:9px;padding:2px 9px;font-size:.79rem;line-height:1.6;border-radius:6px;color:#fff;background:#091c2dcc;font-style:normal;font-weight:700}
+.preview i{display:grid;place-items:center;top:39%;right:21%;width:15%;height:auto;aspect-ratio:1;padding:0;bottom:auto;background:#fffef9ee;color:#be4d13;border-radius:50%;box-shadow:0 1px 15px #112c4926}
+.preview i svg{width:48%;height:48%}
+.movie strong{margin-top:18px}
+.cinema article p{margin-bottom:1px}
+.between{flex-wrap:wrap;justify-content:center;gap:12px clamp(20px,3vw,42px);margin-top:32px}
+.switcher{display:flex;margin:0 auto 32px;width:min(100%,390px);padding:4px;background:#eff2f3;border-radius:60px}
+.switcher button{flex:1;font-weight:bold;border-radius:45px;padding:6px 2px}
+.switcher [aria-pressed=true]{background:#104261;color:#fff;box-shadow:0 1px 6px #1d354529}
+#deck,.wins,.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,2vw,35px);margin:auto;max-width:990px}
+#deck button,.wins button,.pick button,.face{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;min-width:0;font-weight:700;line-height:1.5}
+#deck img,.wins img,.pick img,.face img{display:block;object-fit:contain;width:100%;height:auto;aspect-ratio:2/3}
+#deck img,.wins img,.pick img{transition:transform .24s}
+#deck span{font-size:.94rem}
+.teacher-intro .headline{margin-bottom:28px}
+.how{max-width:890px;margin:0 auto 24px;background:#ffffffcc}
+.how div{padding:0 12px 22px}
+.how h3{font-weight:700;line-height:1.7;color:var(--accent);font-family:inherit;font-size:1rem;margin:15px 0 4px}
+.packs{justify-content:center;margin:24px auto 34px}
+.packs small{text-align:center}
+.card{background:white;box-shadow:0 4px 18px #18313c0b;border-color:#dce5e9}
+.notes{margin-top:45px;border-color:var(--line)}
+.bottom a{font-size:.9rem}
+@media(hover:hover){
+ .mast nav a:hover,.under:hover,.game:hover{color:var(--accent)}
+ .tile:hover .start,.start:hover,.choice button:hover{background:#0c4163;color:white}
+ .tile:hover .art:not(.photo-art) img{transform:translateX(-5%) rotate(-14deg)}
+ .tile:hover .art:not(.photo-art) img+img{transform:translateX(5%) rotate(12deg)}
+ .sun:hover,.home-link:hover{filter:brightness(1.1)}
+ #deck button:hover img,.pick button:hover img,.wins button:hover img{transform:translateY(-5px)}
+ .preview:hover i{background:white;color:var(--ink)}
+}
+body:has(#experience[open],#magnifier[open]){overflow:hidden}
+#experience,#magnifier{border:0;max-width:none;max-height:none;padding:0;margin:0;width:100%;height:100%;height:100dvh;overscroll-behavior:contain;background:radial-gradient(circle at 7% 25%,#fff0d7,transparent 34%),linear-gradient(138deg,#fffdf9,#fafefd 55%,#e6f4fa);color:var(--ink)}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:clamp(9px,1.6vh,22px) max(4%,env(safe-area-inset-right)) 10px max(4%,env(safe-area-inset-left));border-bottom:1px solid #1939521c;background:#ffffffed;position:sticky;top:0;z-index:2}
+.cap h2{font:600 clamp(1.03rem,1.85vw,1.55rem)/1.4 var(--serif)}
+.cap button{flex:none}
+#player{width:min(1120px,91%);margin:auto;padding:clamp(15px,3.2vh,36px) 0 max(24px,env(safe-area-inset-bottom));text-align:center}
+#player h3{font-weight:700;font-family:inherit;font-size:clamp(1.5rem,min(3vw,5vh),2.4rem);line-height:1.53;outline:none}
+.route{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,44px);list-style:none;margin:0 0 clamp(18px,3vh,40px);padding:0}
+.route li{display:flex;align-items:center;gap:9px;color:#607584;font-size:clamp(1rem,1.65vw,1.35rem);font-weight:700}
+.route li b{border-radius:50%;width:2.15em;aspect-ratio:1;display:grid;place-items:center;background:#deeaef;color:#355572}
+.route li[aria-current]{color:#ae4913}.route li[aria-current] b{background:#b94d17;color:#fff}
+.route .cleared{color:#16635a}.route .cleared b{background:#16635a;color:white}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,50px);width:min(100%,880px);margin:3vh auto}
+.pick img{max-height:44vh}.pick button span{font-size:clamp(1rem,1.8vw,1.55rem)}
+.response{font-size:clamp(1rem,1.65vw,1.38rem);margin:16px 0 0;font-weight:bold;line-height:1.6}
+.response.hinted{color:#9c431a;background:#fff3ce;border-radius:14px;padding:10px 12px}
+.split{display:grid;align-items:center;grid-template-columns:minmax(0,38fr) minmax(0,56fr);gap:min(6vw,82px);max-width:1010px;margin:0 auto;text-align:left}
+.eyebrow{font-size:clamp(1rem,1.8vw,1.3rem);font-weight:700;color:var(--accent);margin-bottom:14px}
+.face{width:100%;margin:auto;gap:6px}.face img{max-height:58vh;aspect-ratio:3/4}
+.face span,.wins span{font-size:clamp(.95rem,1.4vw,1.25rem)}
+.choice{display:grid;gap:12px;margin:22px 0 10px}
+.choice button{display:flex;align-items:center;gap:14px;line-height:1.5;padding:.66em .9em;border:1px solid #356489;background:white;border-radius:16px;text-align:left;font-size:clamp(1rem,1.82vw,1.58rem);font-weight:bold}
+.choice b{display:grid;place-items:center;border-radius:50%;width:1.7em;height:1.7em;flex:none;color:#174769;background:#e8f5fb}
+.earned p,.finish p,.prompt,.after{font-size:clamp(1.12rem,2vw,1.55rem);line-height:1.88;margin:16px 0 24px}
+.earned h3{color:#14645b}
+.wins{margin-top:2.5vh}.wins img{max-height:37vh}
+.photos{margin:4vh auto 0;gap:clamp(8px,1.3vw,24px);max-width:1100px}
+.photos button{min-width:0;display:flex;flex-direction:column;text-align:left;align-items:stretch;border:1px solid #bbccda;background:white;border-radius:16px;overflow:hidden}
+.photos img{position:static;aspect-ratio:1.1;height:auto}
+.photos button:disabled{opacity:1;background:#e2f4ee;color:#155a4c;border-color:#357a70}
+.photos button>span{display:flex;flex-direction:column;align-items:center;padding:14px 2px;font-size:clamp(.9rem,1.5vw,1.2rem);font-weight:bold}
+.photos b{min-height:1.4em;color:#a44411;line-height:1.4}.photos small{font-size:1rem;line-height:1.63;margin:0 14px 14px}
+.screening{max-width:900px;margin:auto}
+#video{width:min(100%,95vh);margin:auto;aspect-ratio:16/9;background:#eaeef3;border-radius:15px;overflow:hidden}
+#video iframe{border:none;width:100%;height:100%;display:block}
+#video .preview>span{font-size:.94rem;bottom:4%;right:3%;padding:4px 14px}
+.screening .sun{margin:15px auto}
+.screening .prompt,.after{margin:10px 0 14px;font-size:clamp(1rem,1.7vw,1.28rem)}
+.after b{color:var(--accent)}
+#full-body{padding:12px 0;text-align:center}
+#full-body img{height:auto;width:96%;max-height:calc(100dvh - 138px);object-fit:contain}
+#full-body p{width:min(94%,780px);margin:auto;font-weight:bold}
+#cut-sheet{display:none}
+@media print{
+ body.cutting #copies{display:none!important}
+ body.cutting #cut-sheet{display:grid!important;grid-template-columns:repeat(2,88mm);grid-template-rows:repeat(2,128mm);gap:0;justify-content:center;break-inside:avoid}
+ #cut-sheet div{display:grid;place-items:center;border:.4pt dashed #aaa}
+ #cut-sheet img{width:83mm;height:122mm;object-fit:contain}
+}
+@media(max-width:1000px){
+ .mast .inner{min-height:64px;gap:15px}.brand img{width:142px;height:48px}.mast a{font-size:.84rem}.mast .home-link{padding:9px 14px;gap:8px}
+ .hero-text{width:89%;min-height:430px}.statement{font-size:5.4vw}.opening{font-size:1rem}.palm{display:block}
+ .go{gap:18px}.go .sun{font-size:.92rem;padding:10px 20px}.go .under{font-size:.85rem}
+ .trio{gap:18px}.ages,.game{font-size:.8rem}.art{border-radius:23px 8px}
+ .trio strong{font-size:1.12rem}.challenge,.cinema article p{font-size:.93rem}
+ .headline h2{font-size:2rem}
+}
+@media(max-width:800px){
+ .mast .inner{flex-wrap:wrap;gap:0;padding:5px 0}.mast nav{order:3;width:100%;justify-content:space-around;gap:5px}.mast .home-link{min-height:42px}
+ .hero-text{padding:38px 0 52px;min-height:393px}
+ .seal{right:15%}.trio strong{font-size:1.04rem}.inner{width:92%}
+ .challenge{line-height:1.68}.pick img{max-height:38vh}
+ .photos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px}
+ .photos img{aspect-ratio:1.8;max-height:21vh}
+ .photos button>span{padding:8px 2px}
+ #deck{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,540px)}
+}
+@media(max-width:660px){
+ .brand img{width:126px;height:44px}.mast .home-link{font-size:.8rem;min-height:39px;padding:8px 13px}.mast a{font-size:clamp(.7rem,3.2vw,.86rem)}
+ .mast nav{border-top:1px solid #e0e7e9;margin-top:4px;justify-content:space-between}.mast .inner{padding-bottom:0}
+ .hero-text{width:88%;padding:22px 0 0;min-height:0;display:block}
+ .welcome{display:flex;flex-direction:column;background:linear-gradient(136deg,#fff5e5 0%,#fffbf5 36%,#e7f4f9 82%)}
+ .welcome h1{font-size:clamp(.75rem,3.4vw,.96rem);letter-spacing:.055em;gap:11px;margin-bottom:14px}
+ .welcome h1 span{font-size:clamp(.96rem,4.08vw,1.25rem);display:inline;line-height:1.45}
+ .statement{font-size:clamp(2rem,9.1vw,3.05rem);line-height:1.43;text-align:left}
+ .statement br{display:block}.opening{font-size:clamp(.86rem,3.69vw,1.03rem);line-height:1.95;letter-spacing:.04em;margin-top:12px}
+ .go{margin-top:17px;gap:16px}.go .sun{font-size:.89rem;padding:8px 17px;min-height:46px;gap:6px}.go .under{font-size:.82rem;gap:5px}
+ .scene{position:relative;inset:auto;width:100%;order:2;height:clamp(223px,54vw,288px);margin-top:-21px;z-index:0;pointer-events:none}
+ .scene>img{object-position:50% 43%;mask-image:linear-gradient(175deg,transparent 7%,#0005 22%,#000 51%);border-radius:0}
+ .scene:before{background:linear-gradient(0deg,#ffffffaa,transparent 18%)}
+ .wave{mask-image:none}.seal{z-index:1;width:clamp(75px,21vw,110px);right:7%;bottom:3%}
+ .experience,.cinema,.collection,.classes{padding:48px 0}
+ .experience{padding-top:27px}.headline>svg{width:43px;height:38px;margin-bottom:9px}
+ .headline h2{font-size:clamp(1.37rem,5.9vw,1.97rem);letter-spacing:.04em}
+ .headline p{font-size:.95rem;letter-spacing:.02em}
+ .inner:not(.mast .inner){width:min(89%,470px)}
+ .trio{grid-template-columns:1fr;gap:36px}
+ .trio strong{font-size:clamp(1.15rem,5vw,1.45rem);letter-spacing:.02em}
+ .ages{margin-top:15px;font-size:.87rem}.challenge,.cinema article p{font-size:1rem;line-height:1.75;margin:8px 0 14px}
+ .start{font-size:1rem}.game{font-size:.9rem}.note{text-align:left;margin-top:14px}
+ .movie strong{margin-top:13px}.cinema article p{margin-bottom:0}
+ .cinema .trio{gap:28px}.between{margin-top:20px;gap:8px 16px}
+ .packs{margin-bottom:18px}.how{font-size:.94rem}.switcher{margin-bottom:20px}
+ #deck button{gap:5px}#deck span{font-size:.85rem}.switcher button{font-size:.9rem}
+ .cap h2{font-size:.94rem}.cap .print-btn{padding:6px 11px;font-size:.85rem}
+ .route{gap:0;justify-content:space-around}.route li{font-size:.85rem;flex-direction:column;gap:3px}
+ .route li b{width:1.95em}.split{grid-template-columns:minmax(0,1fr);gap:14px}
+ #player{padding-top:16px}#player h3{font-size:clamp(1.19rem,5vw,1.48rem);line-height:1.54}
+ .pick{gap:9px}.pick button{justify-content:flex-start;gap:8px}.pick button span{font-size:.92rem}.pick img{aspect-ratio:2/3}
+ .face img{height:clamp(130px,26dvh,275px)}.face span{font-size:.85rem}
+ .choice{margin-top:15px;gap:9px}.choice button{gap:8px;font-size:1rem;padding:10px}
+ .eyebrow{font-size:.9rem;margin-bottom:6px}.earned p,.finish p{font-size:1.03rem;line-height:1.7;margin:12px 0}
+ .wins{grid-template-columns:1fr 1fr;gap:16px}.wins img{height:18vh;max-height:180px}
+ .wins span{font-size:.9rem}.wins button{gap:6px}
+ .earned .sun{margin:auto}.photos small{margin:0 8px 10px;font-size:.85rem}
+ .photos img{aspect-ratio:1.3}.response{margin-top:13px}.photos{margin-top:17px}
+ #full-body img{max-height:calc(100dvh - 182px)}#full-body p{font-size:.93rem;line-height:1.6}
+}
+@media(max-width:360px){
+ .go{gap:10px}.go .sun{padding:8px 10px;font-size:.83rem}.go .under{font-size:.78rem}.mast .home-link{padding:7px 9px}
+ .brand img{width:118px}.mast nav a{font-size:.71rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .split{grid-template-columns:33fr 67fr;gap:3vw}.cap{padding-block:3px}.cap button{min-height:38px}
+ #player{padding-top:7px}#player h3{font-size:1.1rem}.route{margin-bottom:6px}.route li{font-size:.83rem;flex-direction:row}
+ .pick{margin:6px auto;max-width:590px}.pick img{max-height:42vh}.pick button,.face{gap:2px}.face img{height:48vh}.face span{font-size:.82rem}
+ .response,.eyebrow,.earned p{font-size:.92rem;margin:4px 0}.choice{margin:7px 0;gap:6px}.choice button{padding:6px 9px;min-height:41px;font-size:.93rem}.photos{grid-template-columns:repeat(4,1fr);margin-top:10px;max-width:840px}.photos img{max-height:31vh}
+}
+@media(prefers-reduced-motion:no-preference){.earned .face img{animation:reveal-card .36s ease-out both}@keyframes reveal-card{from{opacity:.3;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style>
-<script src="./land-stats.js"></script></head>
+<script defer src="./land-stats.js"></script></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
-<defs>
+<defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="watch" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="bowl" viewBox="0 0 54 48"><path d="M3 24Q27 20 51 24Q47 40 27 40Q7 40 3 24ZM5 23Q7 18 13 18Q15 14 21 16Q28 11 34 16Q40 14 43 19Q48 18 50 23M20 40L19 44H35L34 40M23 11Q26 9 23 6Q21 4 24 2M31 9Q34 7 32 5" stroke-width="1.4"/></symbol>
+
 <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H4v15h15v-6"/></symbol>
@@ -211,28 +418,91 @@ mark{color:#763005;background:#ffedab;border-radius:.15em}
 <symbol id="open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="paper" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h.5"/></symbol>
 </defs></svg>
-<a class="skip" href="#choose">教材を選ぶ</a>
-<header class="top">
-<nav class="wrap" aria-label="ページ内の案内">
-<a class="back" href="./index.html#park"><svg aria-hidden="true"><use href="#back"/></svg>ふじのえランドに戻る</a>
-<a class="plain" href="#before">授業の準備</a>
+<a class="skip" href="#play">体験を選ぶ</a>
+<header class="mast" id="top"><div class="inner">
+<a class="brand" href="https://www.fujinoe.com/" aria-label="株式会社藤江 公式サイト"><img src="https://www.fujinoe.com/dcms_media/image/fujinoe-logo-fupyon-20261229.webp" width="174" height="56" alt="株式会社藤江"></a>
+<nav aria-label="食育教材の目次">
+<a href="#play">探検と冒険</a><a href="#films">動画で学ぶ</a><a href="#library">ゲームのカード</a><a href="#lessons-heading">授業案・PDF</a>
 </nav>
-</header>
+<a class="home-link" href="./index.html#park">ふじのえランドへ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div></header>
 <main>
-<div class="hero"><div class="wrap intro">
-<div class="headcopy"><p class="kicker">小学校の先生へ</p>
-<h1>学校で使える<span>食育教材</span></h1>
-<p class="lead">給食前の5分から、45分の授業まで。<br>学年と時間で選んで、そのまま教室に映せます。</p>
+<section class="welcome" aria-labelledby="heading">
+<div class="scene">
+  <img alt="湯気の立つ給食室で大きなしゃもじを握る藤江の調理員" width="1462" height="1120" src="https://www.fujinoe.com/dcms_media/image/fjw-kitchen-261229-46.webp" fetchpriority="high">
+  <svg class="wave" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true"><path stroke="none" fill="white" d="M0 541 C180 652 352 521 528 554 S793 610 900 545 V601 H0Z"/><path d="M1 548 C180 659 352 529 528 562 S793 618 900 553" stroke="#dca673" stroke-width="1.1"/></svg>
+</div>
+<div class="inner hero-text"><div>
+<h1 id="heading"><span lang="en">Food Education</span>学校で使える食育教材</h1>
+<p class="statement"><span>遊びながら、</span><br>給食を知る。</p>
+<p class="opening">やさいを洗うのは、どのシンク？<br>ふーぴょんといっしょに、<br class="palm">給食室をのぞいてみよう。</p>
+<div class="go"><a href="#play" class="sun">遊びをえらぶ<svg aria-hidden="true"><use href="#down"/></svg></a>
+<a href="#lessons-heading" class="under">先生向けの授業案<svg aria-hidden="true"><use href="#down"/></svg></a></div>
+</div></div>
+<a class="seal" href="./index.html#park" aria-label="ふじのえランドへ">
+<svg viewBox="0 0 160 160" aria-hidden="true"><defs><path id="ring" d="M80 80m-64 0a64 64 0 1 1 128 0a64 64 0 1 1 -128 0"/></defs>
+<text><textPath href="#ring" startOffset="25%">FUJINOE LAND</textPath><textPath href="#ring" startOffset="75%">SCHOOL LUNCH</textPath></text><circle cx="15" cy="80" r="2"/><circle cx="145" cy="80" r="2"/></svg>
+<img src="./fl21/crew-13.webp" alt="" width="779" height="780" decoding="async"></a>
+</section>
+<section class="experience inner" id="play" aria-labelledby="play-title">
+<div class="headline"><svg aria-hidden="true"><use href="#bowl"/></svg><span lang="en">Play &amp; Learn</span>
+<h2 id="play-title">今日は、どれで遊ぶ？</h2></div>
+<div class="trio">
+<article id="explore"><button class="tile" data-start="explore">
+<span class="art tools-art"><img src="./learn/equip2.webp" alt="" width="720" height="1080" loading="lazy"><img src="./learn/equip8.webp" alt="" width="720" height="1018" loading="lazy"></span>
+<span class="ages">小学1年生から　約5分</span><strong>給食室を探検しよう</strong>
+<span class="challenge">手を洗う、野菜を洗う、お皿を洗う。ぴったりの道具をカードから探せるかな？</span>
+<span class="start">探検に出発する<svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+<a class="game" target="_blank" rel="noopener" href="https://studiotomo1976.github.io/FKH/">ゲーム「給食室のひみつ」<svg aria-hidden="true"><use href="#external"/></svg></a></article>
+<article id="adventure"><button class="tile" data-start="adventure">
+<span class="art protect-art"><img src="./learn/campy.webp" alt="" width="1086" height="1448" loading="lazy"><img src="./learn/staph.webp" alt="" width="1086" height="1448" loading="lazy"></span>
+<span class="ages">小学3年生から　約10分</span><strong>食中毒予防アドベンチャー</strong>
+<span class="challenge">ふーぴょんのカレー作りを助けよう。食中毒を防ぐ方法を選んで、最後のボスに挑戦！</span>
+<span class="start">冒険をはじめる<svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+<a class="game" target="_blank" rel="noopener" href="https://studiotomo1976.github.io/FAD/">ゲーム「FU-PYON ADVENTURE DX」<svg aria-hidden="true"><use href="#external"/></svg></a></article>
+<article id="day"><button class="tile" data-start="day">
+<span class="art photo-art"><img src="https://www.fujinoe.com/dcms_media/image/fj28r-kettle.webp" alt="" width="1112" height="1471" loading="lazy"><span class="timestamp">朝から給食のあとまで</span></span>
+<span class="ages">小学1年生から　約5分</span><strong>給食室の一日</strong>
+<span class="challenge">給食ができるまでと、食べたあと。給食室の４枚の写真を、朝から順番に並べてみよう。</span>
+<span class="start">写真を並べる<svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+<button class="game" data-film="0"><svg aria-hidden="true"><use href="#watch"/></svg>動画で見る（1分40秒）</button></article>
+</div>
+<p class="note">時間は教室での活動の目安です。リンク先のゲームや動画を見る時間は含みません。ゲームは別のタブで開きます。</p>
+<noscript>このページの体験と投影にはJavaScriptを使います。ゲームと授業案のPDFはそのまま開けます。</noscript>
+</section>
+<section class="cinema" id="films" aria-labelledby="films-title">
+<div class="inner"><div class="headline"><span lang="en">Inside the Kitchen</span><h2 id="films-title">動画でのぞく、給食の仕事</h2><p>見る前にひとつ、探すものを決めてみよう。</p></div>
+<div class="trio" id="movies"></div>
+<div class="between"><a class="under" href="https://www.fujinoe.com/works.html#fwday" target="_blank" rel="noopener">藤江の写真でたどる「給食室の一日」<svg aria-hidden="true"><use href="#external"/></svg></a>
+<a class="under" href="https://www.youtube.com/channel/UCtdTrKtPgWd4hHwuv9qFtww/videos" target="_blank" rel="noopener noreferrer">藤江公式YouTubeへ<svg aria-hidden="true"><use href="#external"/></svg></a></div>
+<p class="note">動画は再生を選ぶとYouTubeに接続します。先生が事前に内容や広告の表示をご確認ください。視聴が難しい場合は、上の写真やカードでも活動できます。</p>
+</div></section>
+<section class="collection inner" id="library" aria-labelledby="library-title">
+<div class="headline"><span lang="en">Game Cards</span><h2 id="library-title">ゲームのカードで、なぞなぞ</h2>
+<p>１人がカードを選んで、名前をかくしてヒントを２つ。<br>もう１人はどのカードか当ててみよう。</p></div>
+<div class="switcher" role="group" aria-label="カードの種類"><button data-deck="explore" aria-pressed="true">給食室の道具</button><button data-deck="adventure" aria-pressed="false">食中毒予防</button></div>
+<div id="deck"></div><div class="between"><button id="cut" class="print-btn"><svg aria-hidden="true"><use href="#paper"/></svg>４枚を印刷する（A4・１枚）</button>
+<a class="under" id="origin" href="https://studiotomo1976.github.io/FKH/" target="_blank" rel="noopener">ゲームで遊ぶ</a></div>
+<p class="note" id="print-note" role="status">カードを選ぶと拡大できます。授業用のカードは、ゲームの獲得記録には加わりません。</p>
+</section>
+<div class="classes">
+<div class="wrap">
+<section class="teacher-intro" aria-labelledby="teacher-title">
+<div class="headline" id="lessons-heading"><span lang="en">For Teachers</span><h2 id="teacher-title">先生向けの授業案</h2>
+<p>給食前の５分から、45分の授業まで。<br>教室に映して使える６つの授業案です。</p></div>
+<details class="how"><summary>ゲーム・動画と組み合わせる授業例</summary>
+<div><h3>低学年から　５分｜給食室を探検しよう</h3>
+<p>１分で「給食室では、何を洗うかな？」と問いかけます。３分で道具のカードを選び、最後の１分で「何を、いつ洗うか」をペアで伝えます。中学年では授業案05とつなげられます。</p>
+<h3>中学年から　10分｜食中毒予防アドベンチャー</h3>
+<p>１分でカレー作りの場面を想像し、６分で４つの場面に挑戦。３分で細菌の予防とウイルスの違いを確かめ、給食前に自分でできる行動を発表します。カードはゲーム用の要約です。下の公的資料もご参照ください。</p>
+<h3>全学年　約７分｜給食室の一日</h3>
+<p>動画を見て（１分40秒）、写真を順番に並べます（３分）。「食べ終わった後、どんな仕事が残っている？」と問い、見つけた工夫を一つずつ紹介します（２分）。高学年では授業案03へ。</p>
+</div></details>
 <div class="packs" id="pdf">
 <a class="pack" target="_blank" rel="noopener" href="./guide.pdf"><svg aria-hidden="true"><use href="#paper"/></svg>先生用の指導案</a>
 <a class="pack" target="_blank" rel="noopener" href="./worksheet.pdf"><svg aria-hidden="true"><use href="#paper"/></svg>児童用シート</a>
 <small>各PDF・A4縦 6枚</small>
-</div></div>
-<i aria-hidden="true" class="cloud"></i><i aria-hidden="true" class="cloud right"></i>
-<img src="./fl21/crew-13.webp" width="779" height="780" alt="" fetchpriority="high">
-</div></div>
-<div class="wrap">
-<noscript><p>授業案の絞り込みと投影にはJavaScriptを使用します。上の先生用・児童用PDFはそのままご利用いただけます。</p></noscript>
+</div></section>
 <section aria-label="食育教材を選ぶ" id="choose" hidden>
 <div class="selectors">
 <label>対象学年<select id="grade"><option value="0">全学年</option><option value="1">小学1・2年</option><option value="3">小学3・4年</option><option value="5">小学5・6年</option></select></label>
@@ -248,24 +518,27 @@ mark{color:#763005;background:#ffedab;border-radius:.15em}
 <section class="notes" id="before">
 <h2>授業の準備</h2>
 <div class="prepare">
-<div><h3>教室に映すとき</h3><p>先生の端末を教室の画面につなぎ、「教室に映す」を選びます。左右の矢印キーか画面のボタンで進み、Escキーで閉じます。外部サイトを開かずに授業を進められます。</p></div>
+<div><h3>教室に映すとき</h3><p>先生の端末を教室の画面につなぎ、「教室に映す」を選びます。左右の矢印キーか画面のボタンで進み、Escキーで閉じます。６つの授業案は外部サイトを開かずに投影できます。</p></div>
 <div><h3>印刷して使うとき</h3><p>指導案と児童用シートの番号は共通です。各授業案の「児童用シート」はその授業の1枚だけ、ページ上部のPDFは6枚まとめて別タブで開きます。ネットが使えない教室では、ページ上部のPDFを事前に保存すると板書例も使えます。</p></div>
 <div><h3>一人ひとりへの配慮</h3><p>試食や実物の取り扱いは不要です。食べる量や好き嫌いを比べず、絵や指さしでも参加できます。材料例は学習用です。食物アレルギーや食べられるかどうかの判断には使わず、学校の対応マニュアルと個別の対応を優先してください。</p></div>
 </div>
 <details><summary>参考にした学校の実践と公的資料</summary>
 <p>藤江が作成したオリジナル教材です。教科や活用場面、食育の視点は授業づくりの一例です。学校の指導計画や子どもの実態に合わせて調整できます。以下の資料は別タブで開きます。</p>
 <ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/01_00008.html">厚生労働省「家庭での食中毒予防」</a>　細菌とウイルスの予防の違い</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html">厚生労働省「ノロウイルスに関するＱ＆Ａ」</a>　手洗いの方法</li>
+<li>農林水産省　<a target="_blank" rel="noopener noreferrer" href="https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/f_encyclopedia/staphylococcus.aureus.html">黄色ブドウ球菌</a> ／ <a target="_blank" rel="noopener noreferrer" href="https://www.maff.go.jp/j/fs/campylobacter.html">カンピロバクター</a> ／ <a target="_blank" rel="noopener noreferrer" href="https://www.maff.go.jp/kinki/syouhi/mn/foodpoisoning/curry.html">カレーの保存</a></li>
 <li><a href="https://www.mext.go.jp/a_menu/shotou/eiyou/syokuseikatsu.htm" target="_blank" rel="noopener noreferrer">文部科学省「たのしい食事つながる食育」</a>　学年別の構成と、児童用・指導者用の使い分け</li>
 <li><a href="https://www.mext.go.jp/component/a_menu/education/detail/__icsFiles/afieldfile/2019/04/19/1293002_8_1.pdf" target="_blank" rel="noopener noreferrer">文部科学省「食に関する指導の手引」第二次改訂版 第5章（PDF）</a>　給食の時間の使い方と教科等とのつながり</li>
 <li><a href="https://www.pref.hiroshima.lg.jp/uploaded/attachment/478541.pdf" target="_blank" rel="noopener noreferrer">広島県「給食の時間における食に関する指導案」（PDF）</a>　発問、予想される反応、支援と評価</li>
 <li><a href="https://www.edu.city.yokohama.lg.jp/school/es/hiyoshidai/index.cfm/1,7404,44,251,html" target="_blank" rel="noopener noreferrer">横浜市立日吉台小学校「とうもろこしの皮むき体験」</a>　観察したことを記録し、給食へつなげる活動</li>
 <li><a href="https://www.mext.go.jp/a_menu/sports/syokuiku/1355536.htm" target="_blank" rel="noopener noreferrer">文部科学省「学校給食における食物アレルギー対応について」</a>　学校での対応方針とマニュアル</li>
 </ul></details>
-<p class="policy">児童のアカウント登録や回答の入力はありません。教材の改善のため、再訪や教材の利用をブラウザ単位で集計します。氏名や検索語は送信しません。</p>
+<p class="policy">このページの体験は登録不要です。選んだ答えは保存・送信しません。教材の改善のため、再訪や教材の利用をブラウザ単位で集計します。氏名や検索語は送信しません。</p>
 </section>
 </div>
-</main>
-<footer class="wrap bottom"><a class="back" href="./index.html#park"><svg aria-hidden="true"><use href="#back"/></svg>ふじのえランドに戻る</a><small>株式会社藤江　© FUJINOE / STUDIOTOMO</small></footer>
+</div></main>
+<footer class="wrap bottom"><a class="under" href="#top">ページの先頭へ</a><a class="under" href="https://www.fujinoe.com/company.html">株式会社藤江 会社案内</a><a class="back" href="./index.html#park"><svg aria-hidden="true"><use href="#back"/></svg>ふじのえランドに戻る</a><small>株式会社藤江　© FUJINOE / STUDIOTOMO</small></footer>
 <dialog id="plan" aria-labelledby="plan-title">
 <div class="phead"><span id="plan-meta"></span><button id="dismiss" class="print-btn" autofocus>閉じる ×</button></div>
 <div class="pbody" id="teacher"></div>
@@ -275,6 +548,14 @@ mark{color:#763005;background:#ffedab;border-radius:.15em}
 <div class="boardrow"><p id="board-title"></p><button id="close" class="print-btn" autofocus>閉じる ×</button></div>
 <div class="screen"><div id="visual"></div><div aria-live="polite" aria-atomic="true"><span id="phase"></span><p id="slide"></p></div></div>
 <div class="boardrow"><button class="print-btn" id="prev">← まえへ</button><span id="page"></span><button class="pill" id="next">つぎへ →</button></div>
+</dialog>
+<dialog id="experience" aria-labelledby="exp-name">
+<div class="cap"><h2 id="exp-name"></h2><button id="end-exp" class="print-btn">閉じる ×</button></div>
+<div id="player"></div>
+</dialog>
+<dialog id="magnifier" aria-labelledby="full-name">
+<div class="cap"><h2 id="full-name"></h2><button class="print-btn" id="end-full">閉じる ×</button></div>
+<div id="full-body"></div>
 </dialog>
 <div id="copies"></div>
 <script>
@@ -497,6 +778,11 @@ function showPlan(l,btn){
  $('teacher').innerHTML='<h2 id="plan-title">'+l.title+'</h2><div class="guide">'+content(l)+'</div>'+
  '<div class="duo">'+pdfLink(l,false)+pdfLink(l)+'</div><p class="micro">先生用PDFが先頭から開いた場合は、'+l.n+'ページ目を選んでください。</p>'+
  '<div class="tools"><a class="jot share" href="#'+l.key+'" aria-live="polite">授業案のリンク</a><a class="jot" href="'+l.url+'" target="_blank" rel="noopener noreferrer">関連教材　'+l.link+icon('external')+'</a></div>';
+ const activity={kitchen:['explore','道具カードで探検する'],people:['day','給食室の写真を並べる']}[l.key];
+ if(activity){
+  const row=$('teacher').querySelector('.tools');
+  row.insertAdjacentHTML('beforebegin','<div class="tools"><button class="jot" data-start="'+activity[0]+'">'+activity[1]+'</button><button class="jot" data-film="0">'+icon('watch')+'給食室の一日（1分40秒）</button></div>');
+ }
  const share=plan.querySelector('.share');
  if(navigator.clipboard?.writeText){
   share.textContent='URLをコピー';
@@ -531,5 +817,167 @@ function restore(){
 }
 $('choose').hidden=false;filter();restore();
 window.addEventListener('hashchange',restore);
+</script>
+<script>
+/* 授業用の体験。記録は画面を閉じるまで。各ゲームのセーブデータには触れない。 */
+(()=>{
+const exp=$('experience'),stage=$('player'),zoom=$('magnifier');
+const decks={explore:['equip1','equip2','equip8','equip9'],adventure:['staph','campy','welsh','noro']};
+const names={explore:'給食室を探検しよう',adventure:'食中毒予防アドベンチャー',day:'給食室の一日'};
+const data={
+ equip1:['手洗いシンク','調理を始める前や、作業が変わるときに、手を洗う場所だよ。','てを あらう','手をあらう シンク'],
+ equip2:['三層シンク','３つの水そうを使って、野菜のよごれを順番に落とすよ。','やさいを あらう','三そうシンク'],
+ equip8:['回転釜','大きな釜で、たくさんのスープやカレーをかきまぜながら作るよ。','スープを にる','かいてんがま'],
+ equip9:['食器洗浄機','給食が終わったら、もどってきたお皿やおわんをまとめて洗うよ。','おさらを あらう','しょっきせんじょうき'],
+ staph:['黄色ブドウ球菌','手についた細菌が、食べ物にうつることがあるよ。食べ物にさわる前は、せっけんと流水でていねいに手を洗おう。','手洗い場','つけない','外から帰ってきたよ。カレーの野菜にさわる前に、何をする？',['手をハンカチでふくだけ','せっけんと流水で手を洗う'],1,'よごれや細菌は、目に見えないこともあるよ。どうすれば洗い流せるかな？'],
+ campy:['カンピロバクター','とり肉には、食中毒の原因になる細菌がついていることがあるよ。大人に中心まで十分に火を通してもらおう。','調理台','やっつける','とり肉入りのカレーだよ。作っている大人に、何を確かめてもらう？',['肉の中心まで十分に火が通ったか','肉の表面に焼き色がついたか'],0,'表面だけを見ても、中の温度はわからないよ。'],
+ welsh:['ウエルシュ菌','大きななべのままだと、中心はなかなか冷めないよ。大人に浅い容器に小分けして、すばやく冷やし、冷蔵庫に入れてもらおう。','おうちの台所','増やさない','おうちでカレーがあまったよ。あとで食べる分を、大人にどうしてもらう？',['なべのまま台所に一晩置く','小分けにして早く冷やし、冷蔵庫へ'],1,'ゆっくり冷める間に、細菌が増えることがあるよ。どうしたら早く冷めるかな？'],
+ noro:['ノロウイルスの集合体','ノロウイルスは食べ物の中では増えないよ。手から食べ物にうつさないように、せっけんと流水でよく洗い流そう。','最後のボス','ウイルスをつけない','次の日の給食前。トイレからもどったよ。ノロウイルスを手から食べ物にうつさないためには？',['せっけんと流水でよく手を洗う','手に消毒用アルコールをつけるだけ'],0,'アルコールだけでは、ノロウイルス対策の手洗いの代わりにならないよ。']
+};
+const day=[
+ ['fjw261229-prep','やさいのじゅんび','7:30','とどいた野菜をたしかめて、下ごしらえをするよ。'],
+ ['fj28r-kettle','大きなかまで作る','9:00','大きな回転釜で、野菜をかきまぜながら料理するよ。'],
+ ['fjw261229-serving','クラスごとに分ける','12:00','クラスの人数に合わせて、料理を食缶に分けるよ。'],
+ ['fjw261229-wash','食べたあとのかたづけ','14:00','使った食器を洗って、明日のじゅんびをするよ。']
+];
+const films=[
+ ['MMfFbBZGKxs','学校給食の一日の流れ','1分40秒','給食の前に、どんなしごとがあるかな？','朝からのしごとを思い出して、４枚の写真を並べてみよう。','day','写真を並べる'],
+ ['NxjmavEhNXg','プロの手洗い','4分49秒','手を洗うとき、どこに洗いのこしがありそうかな？','自分の手を見て、次からていねいに洗いたいところを指さそう。','adventure','食中毒予防の冒険へ'],
+ ['Q7QvXxGOoI0','黒糖わらび餅づくり','1分26秒','まぜると、どんなふうに変わっていくかな？','見た目やかたさの変化を、音や動きを表す言葉で伝えてみよう。','explore','給食室の道具を探す']
+];
+const src=k=>'./learn/'+k+'.webp';
+const cardImg=(k,lazy=false)=>'<img '+(lazy?'loading="lazy" decoding="async" ':'decoding="sync" ')+'class="real-card" src="'+src(k)+'" alt="'+data[k][0]+'のカード">';
+const face=k=>'<button class="face" data-big="'+k+'" aria-label="'+data[k][0]+'のカードを大きく見る">'+cardImg(k)+'<span>大きく見る ＋</span></button>';
+const photo=i=>'<img src="https://www.fujinoe.com/dcms_media/image/'+day[i][0]+'.webp" alt="">';
+const watchURL=i=>'https://www.youtube.com/watch?v='+films[i][0];
+const gameLink=k=>'<a class="under" target="_blank" rel="noopener" href="'+$(k).querySelector('a.game').href+'">'+$(k).querySelector('a.game').textContent+icon('external')+'</a>';
+const primary=(key,label)=>'<button class="sun" data-'+key+'>'+label+icon('arrow')+'</button>';
+const filmImg=(i,eager=false)=>'<img loading="'+(eager?'eager':'lazy')+'" src="https://studiotomo1976.github.io/recruit/assets/thumbs-orange/'+films[i][0]+'.webp" alt="" width="640" height="360">';
+$('movies').innerHTML=films.map((m,i)=>'<article><button class="movie" data-film="'+i+'"><span class="preview">'+filmImg(i)+'<i>'+icon('watch')+'</i><small>'+m[2]+'</small></span><strong>'+m[1]+'</strong></button><p>'+m[3]+'</p><a class="under" href="'+watchURL(i)+'" target="_blank" rel="noopener noreferrer">YouTubeで見る'+icon('external')+'</a></article>').join('');
+let mode='',deck='explore',index=0,returnTo,bigBack,cinema=0,hand=[],lastCard='',order=[];
+function shuffle(items){
+ const arr=items.slice();
+ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+ return arr;
+}
+function drawDeck(which){
+ deck=which;
+ document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.deck===which)));
+ $('deck').innerHTML=decks[which].map(k=>'<button data-big="'+k+'">'+cardImg(k,true)+'<span>'+data[k][0]+' ＋</span></button>').join('');
+ const g=$(which).querySelector('a.game');
+ $('origin').href=g.href;$('origin').innerHTML=g.textContent+icon('external');
+}
+drawDeck(deck);
+let printing=false;
+$('cut').onclick=async()=>{
+ if(printing)return;
+ const chosenDeck=deck,cut=$('cut'),note=$('print-note'),original=note.textContent;
+ printing=true;cut.disabled=true;note.textContent='カードを準備しています…';
+ const sheet=document.createElement('section');
+ sheet.id='cut-sheet';sheet.innerHTML=decks[chosenDeck].map(key=>'<div>'+cardImg(key)+'</div>').join('');
+ document.body.append(sheet);
+ try{
+  await Promise.all(Array.from(sheet.querySelectorAll('img'),img=>img.decode()));
+  note.textContent=original;countUse();document.body.classList.add('cutting');
+  window.print();
+ }catch{note.textContent='カードが読み込めませんでした。接続を確認して、もう一度お試しください。'}
+ finally{document.body.classList.remove('cutting');sheet.remove();printing=false;cut.disabled=false}
+};
+function focusScene(){
+ exp.scrollTop=0;stage.scrollTop=0;
+ const title=stage.querySelector('h3')||$('exp-name');
+ title.tabIndex=-1;title.focus({preventScroll:true});
+}
+function present(title,html){
+ $('exp-name').textContent=title;stage.innerHTML=html;
+ if(!exp.open)openModal(exp,$('end-exp'));
+ focusScene();
+}
+function stopPlay(){stage.replaceChildren();closeModal(exp,returnTo)}
+$('end-exp').onclick=stopPlay;
+exp.oncancel=e=>{e.preventDefault();stopPlay()};
+function enlarge(k,trigger){
+ bigBack=trigger;
+ $('full-name').textContent=data[k][0];
+ $('full-body').innerHTML=cardImg(k)+'<p>'+data[k][1]+'</p>';
+ openModal(zoom,$('end-full'));
+}
+function shrink(){closeModal(zoom,bigBack)}
+$('end-full').onclick=shrink;zoom.oncancel=e=>{e.preventDefault();shrink()};
+function film(i,resume=false){
+ cinema=i;const m=films[i];
+ present('藤江公式YouTube　'+m[2],'<div class="screening"><h3>'+m[1]+'</h3><p class="prompt">'+m[3]+'</p><div id="video"><button class="preview" data-stream aria-label="'+m[1]+'をYouTubeで再生">'+filmImg(i,true)+'<i>'+icon('watch')+'</i><span>動画を再生する</span></button></div><a class="under" target="_blank" rel="noopener noreferrer" href="'+watchURL(i)+'">YouTubeで開く'+icon('external')+'</a><div class="after"><p><b>見たあとに</b>　'+m[4]+'</p>'+(resume?primary('resume','写真のつづきに戻る'):primary('start="'+m[5]+'"',m[6]))+'</div></div>');
+}
+function stream(){
+ const frame=document.createElement('iframe');frame.title=films[cinema][1];frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/'+films[cinema][0]+'?autoplay=1&playsinline=1&rel=0';
+ $('video').replaceChildren(frame);frame.focus();countUse();
+}
+function progress(){
+ const place=mode==='adventure'?['手洗い','調理','保存','ボス']:['手','野菜','調理','食器'];
+ return '<ol class="route" aria-label="進みぐあい">'+place.map((p,i)=>'<li '+(i===index?'aria-current="step"':i<index?'class="cleared"':'')+'><b>'+(i<index?'✓':i+1)+'</b>'+p+'</li>').join('')+'</ol>';
+}
+
+function begin(k){
+ mode=k;index=0;hand=[];lastCard='';
+ order=shuffle([0,1,2,3]);if(order[0]===0)order.push(order.shift());
+ if(k==='day')return timeline();
+ question();
+}
+function question(){
+ const key=decks[mode][index],d=data[key];
+ if(mode==='explore'){
+  const prompts=['おしごとの まえ。手を あらうのは どれ？','にんじんの 土を おとしたいな。やさいを あらうのは どれ？','みんなの スープを ぐつぐつ にるのは どれ？','きゅうしょくの あと。たくさんの おさらを あらうのは どれ？'];
+  const choices=shuffle([key,...shuffle(decks.explore.filter(x=>x!==key)).slice(0,2)]);
+  present(names[mode],progress()+'<h3>'+prompts[index]+'</h3><div class="pick">'+choices.map(k=>'<button data-pick="'+k+'">'+cardImg(k)+'<span>'+data[k][3]+'</span></button>').join('')+'</div><p class="response" role="status">カードを １まい えらんでね。</p>');
+ }else{
+  present(names[mode],progress()+'<div class="split"><div class="clue">'+face(key)+'</div><div><div class="eyebrow">'+d[2]+'　／　'+d[0]+'</div><h3>'+d[4]+'</h3><div class="choice">'+d[5].map((a,j)=>'<button data-answer="'+j+'"><b>'+(j?'B':'A')+'</b>'+a+'</button>').join('')+'</div><p class="response" role="status">カードの「予防」がヒントだよ。</p></div></div>');
+ }
+}
+function check(btn){
+ const key=decks[mode][index],d=data[key],picked=btn.dataset.pick;
+ const correct=mode==='explore'?picked===key:Number(btn.dataset.answer)===d[6];
+ if(!correct){
+  const msg=stage.querySelector('.response');msg.classList.add('hinted');
+  msg.textContent=mode==='explore'?'これは「'+data[picked][2]+'」ときの どうぐだよ。もういちど！':d[7]+' もう一度えらんでみよう。';
+  btn.classList.add('retry');return;
+ }
+ hand.push(key);index++;lastCard=key;
+ const label=mode==='explore'?d[0]:d[3];
+ present(names[mode],progress()+'<div class="split earned">'+face(key)+'<div><div class="eyebrow">カードを見つけたよ！　'+index+' / 4</div><h3>'+label+'</h3><p>'+d[1]+'</p>'+primary('step',index===4?'４枚を見てみよう':index===3&&mode==='adventure'?'最後のボスへ':'つぎへ')+'</div></div>');
+}
+function complete(){
+ const explore=mode==='explore';
+ present(names[mode],'<div class="finish"><h3>４枚そろったよ！</h3><div class="wins">'+hand.map(k=>'<button data-big="'+k+'">'+cardImg(k)+'<span>'+data[k][explore?0:3]+'</span></button>').join('')+'</div><p>'+(explore?'手・野菜・お皿。同じ「あらう」でも、どうして道具を分けるのかな？':'細菌を「つけない・増やさない・やっつける」。ノロウイルスは食べ物の中では増えないよ。<br>今日の給食の前に、自分でできることは何かな？')+'</p><div class="between">'+primary('film="'+(explore?0:1)+'"',explore?'給食室の一日を見る':'プロの手洗いを見る')+gameLink(mode)+'<button class="under" data-start="'+mode+'">もう一度あそぶ</button></div></div>');
+}
+function timeline(){
+ const done=index===4;
+ const grid=done?[0,1,2,3]:order;
+ present(names.day,'<div class="sequence"><h3>'+(done?'給食室の一日がつながった！':index?'つぎの しごとは どれ？':'朝、いちばん はじめの しごとは？')+'</h3><p class="response" role="status">'+(done?'食べ終わったあと、どんな仕事がのこっていたかな？':'朝から じゅんばんに、写真を えらぼう。　'+index+' / 4')+'</p><div class="photos">'+grid.map(i=>'<button data-time="'+i+'" '+(i<index?'disabled':'')+'>'+photo(i)+'<span><b>'+(i<index?'✓ '+day[i][2]:'')+'</b>'+day[i][1]+'</span>'+(done?'<small>'+day[i][3]+'</small>':'')+'</button>').join('')+'</div><p class="note">時刻と仕事の順番は一例です。学校や献立によって変わります。</p><div class="between">'+(done?primary('film="0"','動画でたしかめる')+'<a class="under" target="_blank" rel="noopener" href="https://www.fujinoe.com/works.html#fwday">写真を大きく見る'+icon('external')+'</a><button class="under" data-start="day">もう一度あそぶ</button>':'<button class="under" data-film="0" data-clue>'+icon('watch')+'動画をヒントにする</button>')+'</div></div>');
+}
+function timeChoice(i){
+ if(i!==index){
+  const area=stage.querySelector('.response');area.textContent=['料理の前に、野菜のじゅんびがあるよ。','クラスに分ける前に、どこで作るかな？','できたての給食を、クラスにとどけたいな。','使ったお皿はどうするかな？'][index];area.classList.add('hinted');return;
+ }
+ index++;timeline();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if(a.deck){drawDeck(a.deck);return}
+ if(a.big){enlarge(a.big,b);countUse();return}
+ if(a.start||a.film!==undefined){
+  if(!exp.open)returnTo=b;
+  countUse();if(a.start)begin(a.start);else film(+a.film,'clue' in a);return;
+ }
+ if(!exp.open)return;
+ if('resume' in a)timeline();
+ else if('stream' in a)stream();
+ else if(a.pick||'answer' in a)check(b);
+ else if('time' in a)timeChoice(+a.time);
+ else if('step' in a&&lastCard){lastCard='';if(index===4)complete();else question()}
+});
+})();
 </script>
 </body></html>

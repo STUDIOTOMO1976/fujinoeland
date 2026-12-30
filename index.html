@@ -2015,7 +2015,7 @@ const OUTSIDE_LAND=new Set(['line','shop','story','youtube','instagram']);
 const DAILY_BOOTHS=[
  ['explore','給食室のひみつ'],['characters','キャラクター紹介'],['recipe','学校給食レシピ'],
  ['quiz','給食クイズ'],['illustrations','給食ミュージアム'],['game','SCHOOL LUNCH COOK'],
- ['gacha','ふじのえガチャ'],['advance','FU-PYON ADVANCE'],['foodmatch','FU-PYON FOOD MATCH']
+ ['gacha','ふじのえガチャ'],['advance','FU-PYON ADVENTURE DX'],['foodmatch','FU-PYON FOOD MATCH']
 ];
 const DAILY_QUESTIONS=['daily01','daily02','daily03'];
 const REWARD_IDS=new Set([...DAILY_BOOTHS.map(([id])=>id),...DAILY_QUESTIONS]);
@@ -2590,7 +2590,7 @@ window.FujinoeCrewEncyclopedia={openCover:showCover};status();showCover();
   const linkNames={explore:'給食室の秘密（ゲーム）',characters:'キャラクター紹介',
     recipe:'学校給食レシピ一覧（24品）',quiz:'給食クイズ',illustrations:'給食ミュージアム（ゲーム＆イラスト集）',
     game:'SCHOOL LUNCH COOK（ゲーム）',gacha:'ふじのえガチャ（無料）',
-    cinema:'映画館　オープニングを再生（20秒）',advance:'FU-PYON ADVANCE（ゲーム）',foodmatch:'FU-PYON FOOD MATCH（ゲーム）'};
+    cinema:'映画館　オープニングを再生（20秒）',advance:'FU-PYON ADVENTURE DX（食中毒予防のゲーム）',foodmatch:'FU-PYON FOOD MATCH（ゲーム）'};
   // The last two game destinations have art on the map but no legacy card.
   const advanceUrl='https://studiotomo1976.github.io/FAD/';
   const foodMatchUrl='https://studiotomo1976.github.io/FMA/';
@@ -2992,6 +2992,9 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[395,542,280,164.705
       </div>
       <div class="fl-resources">
         <a href="./shokuiku.html">学校で使える食育教材</a>
+        <a href="./shokuiku.html#play">給食室の探検・食中毒予防アドベンチャー</a>
+        <a href="./shokuiku.html#films">動画で見る給食室の一日</a>
+        <a href="./shokuiku.html#library">授業で使えるゲームのカード</a>
         <a href="https://www.fujinoe.com/works/syokuiku.html">藤江の食育活動</a>
         <a href="https://www.fujinoe.com/works/eiseikanri.html">給食室の衛生管理</a>
         <a href="https://www.fujinoe.com/works.html">給食をつくる人の一日</a>
@@ -3808,7 +3811,7 @@ const overlay=document.createElement('div');overlay.id='st25Overlay';overlay.hid
 const preview=document.createElement('section');preview.id='st25SpotPreview';preview.hidden=true;preview.setAttribute('role','dialog');preview.setAttribute('aria-labelledby','st25SpotTitle');preview.setAttribute('aria-describedby','st25SpotDesc');preview.innerHTML='<button id="st25SpotClose" type="button" aria-label="閉じる">×</button><h3 id="st25SpotTitle"></h3><p id="st25SpotDesc"></p><div class="st25-actions"><button type="button" id="st25SpotCancel">もどる</button><button type="button" id="st25SpotOpen" class="st25-primary">ここで遊ぶ</button></div>';
 document.body.append(preview,overlay);
 let selected=null,bypass=null,launchLock=false,lastFocus=null;
-const descriptions={explore:'給食室の中を探検して、ひみつを見つけよう。',characters:'ふーぴょんと仲間を紹介する絵本だよ。',recipe:'きなこ揚げパンなど、給食レシピ24品の一覧を見よう。',quiz:'給食のクイズにチャレンジしよう。',illustrations:'給食のイラストやゲームを楽しもう。',game:'学校給食をつくるゲームに挑戦しよう。',gacha:'ガチャは無料だよ。集めたコイン1枚で1回まわせるよ。',advance:'冒険ゲームに挑戦しよう。',foodmatch:'食べ物のマッチゲームを楽しもう。'};
+const descriptions={explore:'給食室の中を探検して、ひみつを見つけよう。',characters:'ふーぴょんと仲間を紹介する絵本だよ。',recipe:'きなこ揚げパンなど、給食レシピ24品の一覧を見よう。',quiz:'給食のクイズにチャレンジしよう。',illustrations:'給食のイラストやゲームを楽しもう。',game:'学校給食をつくるゲームに挑戦しよう。',gacha:'ガチャは無料だよ。集めたコイン1枚で1回まわせるよ。',advance:'ふーぴょんと冒険して、食中毒をふせぐ方法をカードで学ぼう。',foodmatch:'食べ物のマッチゲームを楽しもう。'};
 const closePreview=()=>{
  const from=selected;
  if(from?.isConnected&&preview.contains(document.activeElement))from.focus({preventScroll:true});
