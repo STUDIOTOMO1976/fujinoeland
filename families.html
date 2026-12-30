@@ -38,7 +38,7 @@ details small{font-size:.86rem;font-weight:500}
 footer{font-size:.9rem;color:#415966;padding:0 0 40px}
 @media(max-width:480px){nav{font-size:.87rem}summary{font-size:.93rem}details small{display:block}section{padding:17px 14px}.safety{padding:11px 14px}}
 </style>
-</head>
+<script defer src="./land-menu.js?v=21.9"></script></head>
 <body>
 <header><nav aria-label="公式サイト"><a href="https://www.fujinoe.com/">← 株式会社藤江</a><a href="./index.html#park">ふじのえランドへ</a></nav></header>
 <main>
@@ -60,12 +60,25 @@ footer{font-size:.9rem;color:#415966;padding:0 0 40px}
 <p>下記のリンクは別タブで開きます。移動先では、広告や第三者の投稿が表示される場合があります。</p>
 <details>
 <summary>保護者として外部サイトのリンクを表示する</summary>
-<a href="https://www.youtube.com/channel/UCtdTrKtPgWd4hHwuv9qFtww/videos" target="_blank" rel="external noopener noreferrer">YouTube　藤江の動画</a>
-<a href="https://www.instagram.com/fujinoe1976/" target="_blank" rel="external noopener noreferrer">Instagram　藤江の公式アカウント</a>
-<a href="https://ncode.syosetu.com/n4266lj/" target="_blank" rel="external noopener noreferrer">小説家になろう　学校給食未来録</a>
+<a data-channel="youtube" href="https://www.youtube.com/channel/UCtdTrKtPgWd4hHwuv9qFtww/videos" target="_blank" rel="external noopener noreferrer">YouTube　藤江の動画</a>
+<a data-channel="instagram" href="https://www.instagram.com/fujinoe1976/" target="_blank" rel="external noopener noreferrer">Instagram　藤江の公式アカウント</a>
+<a data-channel="tiktok" href="https://www.tiktok.com/@fujinoe_official" target="_blank" rel="external noopener noreferrer">TikTok　藤江の公式アカウント</a>
+<a data-channel="story" href="https://ncode.syosetu.com/n4266lj/" target="_blank" rel="external noopener noreferrer">小説家になろう　学校給食未来録</a>
 </details>
 </section>
 </main>
 <footer>株式会社藤江　© FUJINOE / STUDIOTOMO</footer>
+<script>
+(() => {
+  // Keep the adult disclosure closed. Place the chosen site first after confirmation.
+  const choice=new URLSearchParams(location.search).get('to');
+  const link=[...document.querySelectorAll('section[aria-labelledby=social] a[data-channel]')].find(a=>a.dataset.channel===choice);
+  if(!link)return;
+  const label=choice==='story'?'学校給食未来録':link.textContent.trim().split('　')[0];
+  const summary=document.querySelector('section[aria-labelledby=social] summary');
+  summary.textContent='保護者として「'+label+'」のリンクを表示する';
+  summary.after(link);
+})();
+</script>
 </body>
 </html>

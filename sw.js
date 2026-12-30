@@ -1,14 +1,15 @@
-/* STUDIOTOMO FUJINOE LAND v21.8. Install beside index.html.
+/* STUDIOTOMO FUJINOE LAND v21.9. Install beside index.html.
  * Retain the offline shell and cache WebP artwork as it is viewed.
  * Movies, partial requests and other sites go straight to the browser.
  */
 'use strict';
 const APP='FUJINOE_LAND';
-const BUILD='studiotomo-fujinoeland-21-8-crew-20261229';
+const BUILD='studiotomo-fujinoeland-21-9-menu-20261231';
 // Keep the previous cache name so existing users do not lose offline access
 // during a service-worker update or need to redownload an unchanged shell.
 const CACHE='studiotomo-fujinoeland-shell-v1';
 const SHELL=new URL('./index.html',self.registration.scope).href;
+const MENU=new URL('./land-menu.js?v=21.9',self.registration.scope).href;
 const ROOT=new URL(self.registration.scope).pathname;
 const ART_DIR=ROOT+'fl21/';
 const ART_PREFIX='studiotomo-fujinoeland-webp:'+encodeURIComponent(ROOT)+':';
@@ -145,6 +146,8 @@ async function serveArt(event){
 }
 self.addEventListener('install',event=>{
   self.skipWaiting();
+  // The menu has its own versioned URL. Keep it available with the offline map.
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.add(MENU)).catch(()=>{}));
   event.waitUntil((async()=>{
     try{
       const {cache,shell}=await readCached();
@@ -190,6 +193,16 @@ self.addEventListener('fetch',event=>{
   const req=event.request;
   if(req.method!=='GET'||req.headers.has('Range')||req.headers.has('If-Range'))return;
   const u=new URL(req.url);
+  if(req.destination==='script'&&u.href===MENU){
+    event.respondWith((async()=>{
+      try{
+        const hit=await (await caches.open(CACHE)).match(req);
+        if(hit)return hit;
+      }catch(_){}
+      return fetch(req);
+    })());
+    return;
+  }
   if(req.destination==='image'&&isArt(u)){
     event.respondWith(serveArt(event));
     return;
