@@ -113,7 +113,7 @@ th[scope=col]:not(:first-child),td{white-space:nowrap;padding-left:10px}
 <p class="note">食育用に、学校給食の料理や食材の一例を紹介しています。食物アレルギーの判定には使えません。学校ごとの給食内容は、学校の献立資料をご確認ください。</p>
 </section>
 <section id="detail" hidden><div class="row"><a href="#list">← レシピ一覧に戻る</a><button type="button" id="print">印刷する</button></div>
-<div id="dish"></div><div class="row"><a href="#list">← レシピ一覧に戻る</a><a href="./shokuiku.html#ingredients">絵から材料を考える授業案へ →</a></div>
+<div id="dish"></div><div class="row"><a href="#list">← レシピ一覧に戻る</a><a id="lesson" href="./shokuiku.html#ingredients">絵から材料を考える授業案へ →</a></div>
 </section>
 <p class="muted">教材の改善のため、再訪や教材利用の重複をブラウザ単位で除いて件数を集計します。検索語や氏名は送信しません。</p>
 <footer><a href="https://www.fujinoe.com/">株式会社藤江 公式サイトへ</a><span>ふじのえランド　© FUJINOE / STUDIOTOMO</span></footer>
@@ -173,6 +173,14 @@ function route(){
  $('dish').replaceChildren();
  if(found){
   current=found;
+  const [lesson,label]={
+   fruit:['fruit','くだもの、なあに？'],
+   pizza:['ingredients','絵から材料を当てよう'],
+   tuna:['peel','かわの なかは どんな かたち？'],
+   harusame:['letter','１年生に贈る給食だより']
+  }[found.dataset.id]||['ingredients','絵から材料を当てよう'];
+  $('lesson').href='./shokuiku.html#'+lesson;
+  $('lesson').textContent='授業案「'+label+'」へ →';
   $('dish').append($('dish-'+found.dataset.id).content.cloneNode(true));
   const heading=$('dish').querySelector('h2');
   document.title=heading.textContent+'｜学校給食レシピ｜ふじのえランド';
