@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="studiotomo-build" content="studiotomo-fujinoeland-21-9-menu-20261231" data-app="FUJINOE_LAND"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#122c4a"><link rel="preload" as="image" fetchpriority="low" media="(orientation:portrait)" href="fl21/sp.webp"><link rel="preload" as="image" fetchpriority="low" media="(orientation:landscape)" href="fl21/pc.webp"><title>ふじのえランド Ver.21.9｜給食クイズとレシピで食育｜株式会社藤江</title><meta name="description" content="株式会社藤江の食育サイト。ふーぴょんと絵本の地図をめぐって、日替わりの給食クイズや学校給食レシピ、給食室のゲームを楽しもう。家庭や授業での使い方も紹介しています。"><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="studiotomo-build" content="studiotomo-fujinoeland-21-10-coaster-20261231" data-app="FUJINOE_LAND"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#122c4a"><link rel="preload" as="image" fetchpriority="low" media="(orientation:portrait)" href="fl21/sp.webp"><link rel="preload" as="image" fetchpriority="low" media="(orientation:landscape)" href="fl21/pc.webp"><title>ふじのえランド Ver.21.10｜給食クイズとレシピで食育｜株式会社藤江</title><meta name="description" content="株式会社藤江の食育サイト。ふーぴょんと絵本の地図をめぐって、日替わりの給食クイズや学校給食レシピ、給食室のゲームを楽しもう。家庭や授業での使い方も紹介しています。"><style>
 :root{font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;color:#47331f;background:#112946}*{box-sizing:border-box}body{margin:0;min-height:100svh}button,a{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #fd9c21;outline-offset:3px}.hidden{display:none!important}
 .screen{min-height:100svh}.intro,.choose{background:radial-gradient(ellipse at 50% 20%,#335c90 0%,#132944 65%,#09162c 100%);color:white;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}.intro h1,.choose h1{font-size:clamp(22px,4vw,36px);margin:0;color:#fff3d2;text-shadow:0 3px 12px #06162e}.book-box{width:min(90vw,750px);height:min(65svh,630px);position:relative;display:grid;place-items:center}.book-box img{position:absolute;max-width:100%;max-height:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 13px 22px #030915b9);animation:appear .45s ease both}.book-box .panel{width:100%;height:100%;max-height:100%;object-fit:contain}.sparkles{pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff6cf 0 2px,transparent 3px),radial-gradient(circle at 75% 70%,#ffcb5e 0 3px,transparent 4px);background-size:60px 85px,100px 110px;opacity:.55} @keyframes appear{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 .gold-btn{border:0;border-radius:99px;background:linear-gradient(#fff0b4,#f3bc62);color:#5a381d;box-shadow:0 5px 0 #aa7333,0 9px 22px #07152d5c;font-weight:900;padding:11px 23px;min-height:50px}.gold-btn:disabled{opacity:.6;cursor:default}.intro-message{color:#fff4d8;font-size:13px;margin:0;min-height:20px}.char-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(950px,94vw);gap:12px}.char-btn{background:linear-gradient(160deg,#fff,#fff1db);border:4px solid #eec784;color:#5d3c29;border-radius:22px;min-width:0;padding:10px;box-shadow:0 8px 0 #95702f55;display:flex;flex-direction:column;align-items:center;gap:5px}.char-btn img{width:100%;height:min(27vh,230px);object-fit:contain}.char-btn strong{font-size:clamp(12px,1.8vw,20px)}.char-btn:hover,.char-btn:focus-visible{border-color:#ff87b5;transform:translateY(-3px)}.choose small{color:#ffedca}
@@ -3173,7 +3173,7 @@ const maps={"desktop":{"W":1774,"H":1249,"spots":{"explore":[395,542,280,164.705
   window.addEventListener('orientationchange',requestSync,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestSync()});
   requestSync();
-  window.FUJINOE_LAND_MAP_VERSION='21.9';
+  window.FUJINOE_LAND_MAP_VERSION='21.10';
   window.FUJINOE_LAND_MAP_HOTSPOTS={desktop:14,mobile:14,desktopMenu:15,mobileMenu:15,legacy:12,coinEligible:9,dailyQuestions:3};
 })();
 
@@ -3363,7 +3363,7 @@ let played=false;try{played=localStorage.getItem(INTRO_KEY)==='1'}catch(_){}
 if(!played){const visits=read('fujinoeland_visits_v3',[]),coins=read('fujinoeland_coins_daily_v14',null);const prior=(Array.isArray(visits)&&visits.length>0)||(coins&&Number(coins.total)>0);if(prior){played=true;try{localStorage.setItem(INTRO_KEY,'1')}catch(_){}}}
 if(played)window.FujinoeLandReturning=true;
 launch.hidden=park.classList.contains('hidden');
-window.FujinoeLandV18={state:()=>({build:'21.9',currentMonth:japan().key,medals:[...got],cards:ownedPrizes().size,certCards:[...certs],returning:played}),open};
+window.FujinoeLandV18={state:()=>({build:'21.10',currentMonth:japan().key,medals:[...got],cards:ownedPrizes().size,certCards:[...certs],returning:played}),open};
 })();
 </script><style id="studiotomo-v181-map-layout">
 
@@ -3897,7 +3897,7 @@ padButton=document.createElement('button');padButton.id='st25PadStatus';padButto
 function checkPad(){if(document.hidden)return;try{const pads=typeof navigator.getGamepads==='function'?navigator.getGamepads():[];padButton.hidden=!Array.from(pads||[]).some(p=>p&&p.connected)}catch(_){padButton.hidden=true}}
 window.addEventListener('gamepadconnected',checkPad);window.addEventListener('gamepaddisconnected',checkPad);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPad()});setInterval(checkPad,2200);checkPad();
 window.addEventListener('pageshow',()=>{progress();checkPad()});
-window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsThisYear:medalProgress()}),closePreview,version:'21.9'};
+window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsThisYear:medalProgress()}),closePreview,version:'21.10'};
 })();
 </script><style>
   #flCinema {
@@ -4170,7 +4170,7 @@ window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsTh
     if(cinema.dataset.film==='coaster'){
       // PCでは横長のコースターPOV版（1280x720）をそのまま再生し、
       // スマホでは従来の縦版ライド（HLS／断片MP4）を使う。
-      if(chooseOpening()==='pc'){fallback=true;start(videos.coasterPc)}
+      if(cinema.hasAttribute('data-wide-ride')){fallback=true;start(videos.coasterPc)}
       else startRide();
     }
     else start(videos[cinema.dataset.film]);
@@ -4190,7 +4190,10 @@ window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsTh
     if(cinema.open)return;
     opener=trigger instanceof HTMLElement?trigger:document.activeElement;
     const ride=kind==='coaster';
-    const film=ride?'coaster':chooseOpening();
+    // Keep the layout and source paired through resizing, replay and retry.
+    const device=chooseOpening();
+    const film=ride?'coaster':device;
+    cinema.toggleAttribute('data-wide-ride',ride&&device==='pc');
     cinema.dataset.film=film;
     setMode(kind==='intro');
     heading.textContent=ride?'お鍋のコースター':intro?'ふじのえランド オープニング':'ふじのえランド映画館';
@@ -4241,8 +4244,8 @@ window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsTh
 </script>
 
 <style id="fl-top-layout">
-/* Opening on arrival. Leave the theater and ride layouts intact. */
-#flCinema[open][data-intro="true"]{
+/* Fill the viewport for the intro and the widescreen ride only. */
+#flCinema[open]:is([data-intro="true"],[data-wide-ride]){
   width:100%;height:var(--fc-h);max-width:none;max-height:none;inset:0;margin:0;
   border:none;border-radius:0;padding:0;box-shadow:none;grid-template-rows:minmax(0,1fr);
   background:#0b213e;
@@ -4252,23 +4255,29 @@ window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsTh
   background:radial-gradient(ellipse at center,#315576,#0b213e);
 }
 #flCinema[data-intro="true"] video{object-fit:contain;background:transparent}
-#flCinema[data-intro="true"] header{
+#flCinema:is([data-intro="true"],[data-wide-ride]) header{
   position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;
   pointer-events:none;border:none;background:none;
   padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
 }
-#flCinema[data-intro="true"] h2{
+#flCinema:is([data-intro="true"],[data-wide-ride]) h2{
   position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;
 }
-#flCinema[data-intro="true"] header button{
+#flCinema:is([data-intro="true"],[data-wide-ride]) header button{
   pointer-events:auto;touch-action:manipulation;gap:7px;
   padding:8px 16px;min-height:44px;font-size:clamp(14px,1.1vw,17px);font-weight:750;
   border:1.5px solid #ffdea0;box-shadow:0 2px 6px #0a1c3640;letter-spacing:.045em;
 }
+#flCinema[data-wide-ride] header{justify-content:flex-end}
+#flCinema[data-wide-ride] #flCinemaClose{
+  background:rgba(9,25,46,.82);border-color:#ffffff87;color:white;
+  box-shadow:0 2px 9px #06142a40;
+}
+#flCinema[data-wide-ride] #flCinemaClose:hover{background:#142f4d;border-color:#ffdea0}
 #flCinema[data-intro="true"] #flCinemaSound{color:#fff9e7;background:#142f4de8}
 #flCinema[data-intro="true"] #flCinemaClose{color:#603716;background:#fff9eaf5;border-color:#d6a351}
 #flCinema[data-intro="true"] header button:hover{filter:brightness(1.1)}
-#flCinema[data-intro="true"] header button:focus-visible{outline:3px solid #ffd161;outline-offset:2px}
+#flCinema:is([data-intro="true"],[data-wide-ride]) header button:focus-visible{outline:3px solid #ffd161;outline-offset:2px}
 #flCinemaSound[data-muted="true"] .fl-playing-icon,
 #flCinemaSound[data-muted="false"] .fl-silent-icon,
 #flCinema[data-intro="true"] .fl-close-icon,
