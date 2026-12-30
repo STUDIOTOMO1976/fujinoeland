@@ -4031,7 +4031,8 @@ window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsTh
   const videos = {
     pc:'opening_pc.mp4?v=9bc065d',
     sp:'opening_sp.mp4?v=9dd9c26',
-    coaster:'ride-v1/coaster.m3u8'
+    coaster:'ride-v1/coaster.m3u8',
+    coasterPc:'ride-v1/coaster_pc.mp4?v=3442ca5'
   };
   // Choose once per opening. Turning the phone during a movie never replaces it.
   function chooseOpening(){
@@ -4158,7 +4159,12 @@ window.FUJINOE_LAND_205={coinStatus:()=>({today:currentCoinState().size,medalsTh
   }
   function begin(){
     waiting.hidden=false;action.hidden=true;
-    if(cinema.dataset.film==='coaster')startRide();
+    if(cinema.dataset.film==='coaster'){
+      // PCでは横長のコースターPOV版（1280x720）をそのまま再生し、
+      // スマホでは従来の縦版ライド（HLS／断片MP4）を使う。
+      if(chooseOpening()==='pc'){fallback=true;start(videos.coasterPc)}
+      else startRide();
+    }
     else start(videos[cinema.dataset.film]);
   }
   function finish(){
