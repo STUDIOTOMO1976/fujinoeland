@@ -63,7 +63,9 @@ footer{font-size:.9rem;color:#415966;padding:0 0 40px}
 <a data-channel="youtube" href="https://www.youtube.com/channel/UCtdTrKtPgWd4hHwuv9qFtww/videos" target="_blank" rel="external noopener noreferrer">YouTube　藤江の動画</a>
 <a data-channel="instagram" href="https://www.instagram.com/fujinoe1976/" target="_blank" rel="external noopener noreferrer">Instagram　藤江の公式アカウント</a>
 <a data-channel="tiktok" href="https://www.tiktok.com/@fujinoe_official" target="_blank" rel="external noopener noreferrer">TikTok　藤江の公式アカウント</a>
-<a data-channel="story" href="https://ncode.syosetu.com/n4266lj/" target="_blank" rel="external noopener noreferrer">小説家になろう　学校給食未来録</a>
+<a data-channel="story" href="https://studiotomo1976.github.io/lp/gakumira/" target="_blank" rel="external noopener noreferrer">学校給食未来録　作品サイト</a>
+<a data-channel="comic" href="https://studiotomo1976.github.io/lp/gakumira/#manga/1" target="_blank" rel="external noopener noreferrer">学校給食未来録　第1話を漫画で見る</a>
+<a data-channel="novel" href="https://ncode.syosetu.com/n4266lj/" target="_blank" rel="external noopener noreferrer">小説家になろう　学校給食未来録</a>
 </details>
 </section>
 </main>
@@ -77,7 +79,9 @@ footer{font-size:.9rem;color:#415966;padding:0 0 40px}
   const label=choice==='story'?'学校給食未来録':link.textContent.trim().split('　')[0];
   const summary=document.querySelector('section[aria-labelledby=social] summary');
   summary.textContent='保護者として「'+label+'」のリンクを表示する';
-  summary.after(link);
+  if(choice==='story'){
+    summary.after(link,document.querySelector('[data-channel="comic"]'),document.querySelector('[data-channel="novel"]'));
+  }else summary.after(link);
 })();
 </script>
 </body>
