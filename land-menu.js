@@ -1,4 +1,4 @@
-/* 藤江公式メニュー | Shared by the map, recipes, classroom and family pages. */
+/* 藤江公式メニュー | Shared by the map, recipes and classroom pages. */
 (() => {
   'use strict';
   if(document.getElementById('flOfficial'))return;
@@ -184,16 +184,16 @@
 <a href="https://studiotomo1976.github.io/FM/" target="_blank" rel="noopener noreferrer" data-booth="illustrations"><span>給食ミュージアム</span></a>
 <a href="https://studiotomo1976.github.io/FQ/" target="_blank" rel="noopener noreferrer" data-booth="quiz"><span>給食クイズ</span></a>
 <a href="./index.html#gacha" data-booth="gacha"><span>ふじのえガチャ</span></a>
-<a href="./families.html?to=story#social"><span>学校給食未来録</span></a>
+<a href="https://studiotomo1976.github.io/lp/gakumira/" target="_blank" rel="external noopener noreferrer"><span>学校給食未来録</span></a>
 <a href="./index.html#characters" data-booth="characters"><span>キャラクター紹介</span></a>
 <a href="./recipes.html" data-booth="recipe"><span>給食レシピ</span></a>
 <a href="./shokuiku.html"><span>食育教材</span></a>
 </div></div>
 <div class="fn-item"><button class="fn-trigger" type="button" aria-expanded="false" aria-controls="fn-panel-4">SNS</button><div class="fn-sub" id="fn-panel-4" hidden>
-<a href="./families.html?to=instagram#social"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r=".65"/></svg><span>Instagram</span></a>
-<a href="./families.html?to=youtube#social"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 5 3-5 3z" fill="white" stroke="white"/></svg><span>YouTube</span></a>
-<a href="./families.html?to=tiktok#social"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path stroke-width="3.3" d="M14 3v13a4.5 4.5 0 1 1-5-4.5M14 3q.7 5.2 6 6"/></svg><span>TikTok</span></a>
-<a href="./families.html#sale"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>LINEスタンプ</span></a>
+<a href="https://www.instagram.com/fujinoe1976/" target="_blank" rel="external noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r=".65"/></svg><span>Instagram</span></a>
+<a href="https://www.youtube.com/channel/UCtdTrKtPgWd4hHwuv9qFtww/videos" target="_blank" rel="external noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 5 3-5 3z" fill="white" stroke="white"/></svg><span>YouTube</span></a>
+<a href="https://www.tiktok.com/@fujinoe_official" target="_blank" rel="external noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path stroke-width="3.3" d="M14 3v13a4.5 4.5 0 1 1-5-4.5M14 3q.7 5.2 6 6"/></svg><span>TikTok</span></a>
+<a href="https://store.line.me/stickershop/author/2053957/ja" target="_blank" rel="external noopener noreferrer" data-parent-sale><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>LINEスタンプ（保護者向け・有料）</span></a>
 </div></div>
 <div class="fn-item fn-warm"><a href="https://studiotomo1976.github.io/recruit/?src=fujinoe#threeTap">求人検索</a></div>
 <div class="fn-item fn-warm"><button class="fn-trigger" type="button" aria-expanded="false" aria-controls="fn-panel-6">中途・パート</button><div class="fn-sub" id="fn-panel-6" hidden>
@@ -357,6 +357,10 @@
   head.addEventListener('click',e=>{
     const link=e.target.closest('a');
     if(!link)return;
+    if(link.hasAttribute('data-parent-sale')&&!window.confirm('保護者の方へ\nLINE STOREで販売している有料スタンプです。販売サイトを開きますか？')){
+      e.preventDefault();
+      return;
+    }
     const id=link.dataset.booth;
     if(park&&id&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){
       if(id==='park'||id==='characters'||id==='gacha'){
